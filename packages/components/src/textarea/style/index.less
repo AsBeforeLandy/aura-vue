@@ -1,0 +1,55 @@
+@import '../../style/base.less';
+
+.aura-textarea {
+  display: flex;
+  flex-direction: column;
+
+  // 与 Input 视觉同构：border/bg/radius/focus 主色/disabled opacity
+  &-inner {
+    box-sizing: border-box;
+    width: 100%;
+    // 纵向 6px 给多行留呼吸感；横向 10px 与 Input 严格对齐（同栏文字左缘一致）
+    padding: 6px 10px;
+    border: 1px solid var(--aura-border-color);
+    border-radius: var(--aura-radius);
+    background: var(--aura-bg);
+    color: var(--aura-text);
+    font-size: 14px;
+    line-height: 1.5;
+    font-family: inherit;
+    // 手动拉伸只开纵向：横向自由拉伸会打破表单栅格
+    resize: vertical;
+    outline: none;
+    transition: border-color var(--aura-duration-base) var(--aura-easing);
+
+    &::placeholder {
+      color: var(--aura-text-secondary);
+    }
+
+    &:focus {
+      border-color: var(--aura-color-primary);
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+  }
+
+  // 与 Input 完全同构：wrapper opacity 而非实色灰
+  &--disabled {
+    opacity: 0.5;
+  }
+
+  // 计数在框外右下角（流内右对齐），不叠在框内——多行文本可能滚到
+  // 右下角被计数遮挡。对读屏 aria-hidden（原生 maxlength 已告知上限）
+  &-count {
+    margin-top: 4px;
+    align-self: flex-end;
+    font-size: 12px;
+    color: var(--aura-text-secondary);
+
+    &--danger {
+      color: var(--aura-color-danger);
+    }
+  }
+}

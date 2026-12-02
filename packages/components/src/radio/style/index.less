@@ -1,0 +1,95 @@
+@import '../../style/base.less';
+
+.aura-radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  // 横排项间距 16px（视觉定稿：横向列间需更大间隔防误读）
+  column-gap: var(--aura-space-large);
+
+  &--vertical {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    // 竖排：行高 32px 对齐 Input 节奏，行间不加额外 margin
+    column-gap: 0;
+  }
+}
+
+.aura-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--aura-space-small);
+  height: 32px;
+  font-size: 14px;
+  cursor: pointer;
+
+  &-inner {
+    position: relative;
+    box-sizing: border-box;
+    flex: none;
+    // 外圈 16px（视觉定稿）
+    width: 16px;
+    height: 16px;
+    border: 1px solid var(--aura-border-color);
+    border-radius: 50%;
+    background: var(--aura-bg);
+    transition:
+      background-color var(--aura-duration-fast) var(--aura-easing),
+      border-color var(--aura-duration-fast) var(--aura-easing);
+  }
+
+  // 内点 8px = 外径 50%（视觉定稿：比例小于此暗色辨识度不足，大于则臃肿）
+  &-dot {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--aura-color-primary);
+    transform: scale(0);
+    transition: transform var(--aura-duration-fast) var(--aura-easing);
+  }
+
+  // 键盘焦点环落在自绘外圈上
+  &-input:focus-visible + &-inner {
+    outline: 2px solid var(--aura-color-primary);
+    outline-offset: 1px;
+  }
+
+  &:hover:not(.aura-radio--disabled) &-inner {
+    border-color: var(--aura-color-primary-hover);
+  }
+
+  // 选中 = 主色描边 + 主色实心内点（不整体填充：与 Checkbox 勾选态
+  // 保持形状语言区分，保留「点」的聚焦感）
+  &--checked &-inner {
+    border-color: var(--aura-color-primary);
+  }
+
+  &--checked &-inner &-dot {
+    transform: scale(1);
+  }
+
+  &--disabled {
+    cursor: not-allowed;
+  }
+
+  // 禁用：实色灰（同 Checkbox，不用 wrapper opacity）
+  &--disabled &-inner {
+    background: var(--aura-bg-soft);
+    border-color: var(--aura-border-color);
+  }
+
+  // 已选禁用：内点转 secondary（状态是历史的、当前不可操作）
+  &--disabled &-inner &-dot {
+    background: var(--aura-text-secondary);
+  }
+
+  &-label {
+    color: var(--aura-text);
+  }
+
+  &--disabled &-label {
+    color: var(--aura-text-secondary);
+  }
+}

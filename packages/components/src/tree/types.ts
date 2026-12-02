@@ -1,4 +1,4 @@
-import type { ExtractPropTypes, PropType } from 'vue';
+import type { ExtractPropTypes, PropType, Ref } from 'vue';
 
 /** 树节点；value 在整棵树内唯一 */
 export interface TreeNode {
@@ -47,10 +47,21 @@ export type TreeEmits = {
   (e: 'change', value: string): void;
 };
 
-/** 内部递归节点的上下文（Tree 通过 provide 传给 TreeItem） */
+/**
+ * 内部递归节点的上下文（Tree 通过 provide 传给 TreeItem）。
+ * 键盘导航按 WAI-ARIA treeview 模式：roving tabindex +
+ * ↑↓ 移动焦点（跳过禁用、不环绕末尾 clamp）、→ 展开/进入子级、
+ * ← 折叠/回到父级、Enter/Space 选中。
+ */
 export interface TreeContext {
   isSelected: (value: string) => boolean;
   isExpanded: (value: string) => boolean;
   toggle: (value: string) => void;
   select: (value: string) => void;
+  /** 键盘事件统一上抛给 Tree 处理（TreeItem 的 keydown 入口） */
+  handleKeydown: (value: string, evt: KeyboardEvent) => void;
+  /** roving tabindex 锚点：有选中 → 选中项；无选中 → 第一个可用节点；全禁用 → null */
+  activeValue: Ref<string | null>;
+  registerNode: (value: string, el: HTMLElement) => void;
+  unregisterNode: (value: string) => void;
 }

@@ -118,3 +118,165 @@ describe('Tree', () => {
     expect(rows(wrapper)).toHaveLength(0);
   });
 });
+
+// ── 键盘导航（WAI-ARIA treeview）──
+// 焦点断言需真实连接 document（VTU 默认挂载在 detached 树上）。
+const mountTreeForFocus = (props = {}) =>
+  mount(Tree, {
+    props: { data: DATA, ...props },
+    attachTo: document.body,
+  });
+
+describe('Tree 键盘导航', () => {
+  it('正常：roving tabindex——无选中时第一个可用项为 0，其余 -1', () => {
+    const wrapper = mountTreeForFocus();
+    const rowEls = rows(wrapper).map((r) => r.element as HTMLButtonElement);
+
+    expect(rowEls.map((el) => el.tabIndex)).toEqual([0, -1]);
+    wrapper.unmount();
+  });
+
+  it('正常：有选中时锚点在选中项', () => {
+    const wrapper = mountTreeForFocus({ defaultValue: 'be' });
+    const rowEls = rows(wrapper).map((r) => r.element as HTMLButtonElement);
+
+    expect(rowEls.map((el) => el.tabIndex)).toEqual([-1, 0]);
+    wrapper.unmount();
+  });
+
+  it('正常：ArrowDown / ArrowUp 在可见节点间移动焦点（方向键不选中）', async () => {
+    const wrapper = mountTreeForFocus();
+    // 先展开 fe，可见序列：fe、ui、tooling、be
+    await rows(wrapper)[0]!.trigger('click');
+    // click 展开顺带选中 fe（已派发一次 change）
+    const changesAfterClick = wrapper.emitted('change')?.length ?? 0;
+
+    await rows(wrapper)[0]!.trigger('keydown', { key: 'ArrowDown' });
+    expect(document.activeElement).toBe(rows(wrapper)[1]!.element);
+    // 方向键只移焦点，不选中
+    expect(wrapper.emitted('change')?.length).toBe(changesAfterClick);
+
+    await rows(wrapper)[1]!.trigger('keydown', { key: 'ArrowDown' });
+    expect(document.activeElement).toBe(rows(wrapper)[2]!.element);
+
+    await rows(wrapper)[2]!.trigger('keydown', { key: 'ArrowUp' });
+    expect(document.activeElement).toBe(rows(wrapper)[1]!.element);
+    wrapper.unmount();
+  });
+
+  it('正常：→ 展开未展开的父节点（焦点保持），已展开时进入第一个子节点', async () => {
+    const wrapper = mountTreeForFocus();
+
+    // 未展开：→ 只展开
+    await rows(wrapper)[0]!.trigger('keydown', { key: 'ArrowRight' });
+    expect(
+      rows(wrapper)[0]!
+        .element.closest('[role="treeitem"]')
+        ?.getAttribute('aria-expanded'),
+    ).toBe('true');
+    expect(wrapper.text()).toContain('组件库');
+
+    // 已展开：→ 进入第一个子节点
+    await rows(wrapper)[0]!.trigger('keydown', { key: 'ArrowRight' });
+    expect(document.activeElement).toBe(rows(wrapper)[1]!.element);
+    wrapper.unmount();
+  });
+
+  it('正常：← 折叠已展开节点（焦点保持）；叶子已折叠时回到父节点', async () => {
+    const wrapper = mountTreeForFocus({
+      defaultExpandedKeys: ['fe', 'tooling'],
+    });
+    // 可见序列：fe、ui、tooling、vite、be
+    const allRows = rows(wrapper);
+    expect(allRows.length).toBe(5);
+    // 焦点在叶子 vite，← 回到父级 tooling
+    await allRows[3]!.trigger('keydown', { key: 'ArrowLeft' });
+    expect(document.activeElement).toBe(allRows[2]!.element);
+
+    // tooling 已展开，← 折叠它（焦点保持自身），子树从可见序列移除
+    await allRows[2]!.trigger('keydown', { key: 'ArrowLeft' });
+    expect(wrapper.text()).not.toContain('Vite');
+    expect(document.activeElement).toBe(allRows[2]!.element);
+    wrapper.unmount();
+  });
+
+  it('正常：Enter / Space 选中并派发 change（与点击同路径）', async () => {
+    const wrapper = mountTreeForFocus();
+
+    await rows(wrapper)[1]!.trigger('keydown', { key: 'Enter' });
+    expect(wrapper.emitted('change')?.[0]).toEqual(['be']);
+
+    await rows(wrapper)[1]!.trigger('keydown', { key: ' ' });
+    expect(wrapper.emitted('change')).toHaveLength(1); // 已选中不重复派发
+    wrapper.unmount();
+  });
+
+  it('边界：ArrowDown 跳过 disabled 节点', async () => {
+    const wrapper = mountTreeForFocus({
+      data: [
+        { label: 'A', value: 'a' },
+        { label: 'B', value: 'b', disabled: true },
+        { label: 'C', value: 'c' },
+      ],
+    });
+
+    await rows(wrapper)[0]!.trigger('keydown', { key: 'ArrowDown' });
+    expect(document.activeElement).toBe(rows(wrapper)[2]!.element);
+    wrapper.unmount();
+  });
+
+  it('边界：末尾 clamp——最后一项 ArrowDown 焦点不动', async () => {
+    const wrapper = mountTreeForFocus();
+    const lastRow = rows(wrapper)[1]!;
+    (lastRow.element as HTMLButtonElement).focus();
+
+    await lastRow.trigger('keydown', { key: 'ArrowDown' });
+    expect(document.activeElement).toBe(lastRow.element);
+    wrapper.unmount();
+  });
+
+  it('边界：折叠子树不可达——fe 折叠时 ArrowDown 直接跳到 be', async () => {
+    const wrapper = mountTreeForFocus({ defaultExpandedKeys: ['fe'] });
+    // 展开 → 折叠
+    await rows(wrapper)[0]!.trigger('click');
+    expect(wrapper.text()).not.toContain('组件库');
+
+    await rows(wrapper)[0]!.trigger('keydown', { key: 'ArrowDown' });
+    expect(document.activeElement).toBe(rows(wrapper)[1]!.element);
+    expect(wrapper.text()).toContain('后端');
+    wrapper.unmount();
+  });
+
+  it('边界：全禁用时整棵树 tabindex 全 -1', () => {
+    const wrapper = mountTreeForFocus({
+      data: [
+        { label: 'A', value: 'a', disabled: true },
+        { label: 'B', value: 'b', disabled: true },
+      ],
+    });
+    const rowEls = rows(wrapper).map((r) => r.element as HTMLButtonElement);
+
+    expect(rowEls.map((el) => el.tabIndex)).toEqual([-1, -1]);
+    wrapper.unmount();
+  });
+
+  it('异常：disabled 节点 Enter 不选中、不派发', async () => {
+    const wrapper = mountTreeForFocus({
+      data: [{ label: '锁定', value: 'locked', disabled: true }],
+    });
+
+    await rows(wrapper)[0]!.trigger('keydown', { key: 'Enter' });
+
+    expect(wrapper.emitted('change')).toBeUndefined();
+    wrapper.unmount();
+  });
+
+  it('异常：非导航键不触发任何行为', async () => {
+    const wrapper = mountTreeForFocus();
+
+    await rows(wrapper)[0]!.trigger('keydown', { key: 'Tab' });
+    expect(wrapper.emitted('change')).toBeUndefined();
+    expect(wrapper.text()).not.toContain('组件库');
+    wrapper.unmount();
+  });
+});

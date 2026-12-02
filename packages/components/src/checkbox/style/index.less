@@ -1,0 +1,106 @@
+@import '../../style/base.less';
+
+.aura-checkbox {
+  display: inline-flex;
+  align-items: center;
+  // 方框与文字间距 8px（视觉定稿）
+  gap: var(--aura-space-small);
+  font-size: 14px;
+  cursor: pointer;
+
+  &-inner {
+    position: relative;
+    box-sizing: border-box;
+    flex: none;
+    // 16px 方框 + 2px 圆角（视觉定稿：6px 全局圆角在小控件上占比过大）
+    width: 16px;
+    height: 16px;
+    border: 1px solid var(--aura-border-color);
+    border-radius: 2px;
+    background: var(--aura-bg);
+    transition:
+      background-color var(--aura-duration-fast) var(--aura-easing),
+      border-color var(--aura-duration-fast) var(--aura-easing);
+
+    svg {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: 10px;
+      height: 10px;
+      stroke: #fff;
+      // 出场动效：scale(0) → scale(1)（视觉定稿，禁用 SVG path 缩放锯齿优于
+      // border 旋转画法；reduced-motion 下经令牌归零）
+      transform: scale(0);
+      transition: transform var(--aura-duration-fast) var(--aura-easing);
+    }
+  }
+
+  // 半选横线（白色 8×2px，居中）
+  &-line {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 8px;
+    height: 2px;
+    border-radius: 1px;
+    background: #fff;
+    transform: scale(0);
+    transition: transform var(--aura-duration-fast) var(--aura-easing);
+  }
+
+  // 键盘焦点环落在自绘方框上（原生 input 视觉隐藏但保留焦点序）
+  &-input:focus-visible + &-inner {
+    outline: 2px solid var(--aura-color-primary);
+    outline-offset: 1px;
+  }
+
+  // hover 边框提亮一档。选中态未单独豁免（视觉规范未禁止，
+  // #8b5cf6 与 #7c3aed 差异极小且反馈更明确）
+  &:hover:not(.aura-checkbox--disabled) &-inner {
+    border-color: var(--aura-color-primary-hover);
+  }
+
+  &--checked &-inner,
+  &--indeterminate &-inner {
+    background: var(--aura-color-primary);
+    border-color: var(--aura-color-primary);
+  }
+
+  &--checked &-inner svg {
+    transform: scale(1);
+  }
+
+  &--indeterminate &-inner &-line {
+    transform: scale(1);
+  }
+
+  // 禁用：实色灰填充（不用 wrapper opacity，避免边框发虚）。
+  // 规则置于选中态之后，源序覆盖「已选禁用」的主色填充。
+  &--disabled &-inner {
+    background: var(--aura-bg-soft);
+    border-color: var(--aura-border-color);
+  }
+
+  // 已选禁用：勾/横线转 secondary 色，表达「状态是历史的、当前不可操作」
+  &--disabled &-inner svg {
+    stroke: var(--aura-text-secondary);
+  }
+
+  &--disabled &-inner &-line {
+    background: var(--aura-text-secondary);
+  }
+
+  &--disabled {
+    cursor: not-allowed;
+  }
+
+  &-label {
+    color: var(--aura-text);
+    transition: color var(--aura-duration-fast) var(--aura-easing);
+  }
+
+  &--disabled &-label {
+    color: var(--aura-text-secondary);
+  }
+}

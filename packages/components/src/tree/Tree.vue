@@ -6,8 +6,9 @@
 
 <script setup lang="ts">
 // 树的语义容器：ul role=tree；节点由内部 TreeItem 递归渲染。
-// 键盘方向树导航（↑↓ 移动、→ 展开、← 收起）留作后续增强，
-// 当前节点的选中 / 展开均可通过 pointer 完成。
+// 键盘导航按 WAI-ARIA treeview 模式：↓/↑ 在可见节点间移动焦点
+// （跳过禁用、不环绕、末尾 clamp）、→ 展开/进入子级、← 折叠/回父级、
+// Enter/Space 选中（与点击走同一条 select 路径）。
 import { computed, provide, ref } from 'vue';
 import { prefixCls } from '@aura-vue/shared';
 import { useControllable } from '../composables/use-controllable';
@@ -73,11 +74,125 @@ function findNode(nodes: TreeNode[], value: string): TreeNode | undefined {
   return undefined;
 }
 
+// ── 键盘导航 ──
+
+/** 拍平的可见节点行：按渲染顺序，跳过折叠子树，携带导航所需信息 */
+interface VisibleNode {
+  value: string;
+  disabled: boolean;
+  hasChildren: boolean;
+  /** 当前是否处于展开状态（仅父节点可能为 true） */
+  expanded: boolean;
+  /** 父节点 value（顶层为 null，← 回退目标） */
+  parent: string | null;
+}
+
+const visibleKeys = computed<VisibleNode[]>(() => {
+  const rows: VisibleNode[] = [];
+  const walk = (nodes: TreeNode[], parent: string | null) => {
+    for (const node of nodes) {
+      const hasChildren = Boolean(node.children?.length);
+      const isExpanded = hasChildren && expanded.value.has(node.value);
+      rows.push({
+        value: node.value,
+        disabled: Boolean(node.disabled),
+        hasChildren,
+        expanded: isExpanded,
+        parent,
+      });
+      if (isExpanded) walk(node.children!, node.value);
+    }
+  };
+  walk(props.data, null);
+  return rows;
+});
+
+/** roving tabindex 锚点（focus 转移不经此处，直接调 element.focus()） */
+const activeValue = computed<string | null>(() => {
+  if (selected.value !== undefined) return selected.value;
+  return visibleKeys.value.find((v) => !v.disabled)?.value ?? null;
+});
+
+const nodeRefs = new Map<string, HTMLElement>();
+
+function registerNode(value: string, el: HTMLElement) {
+  nodeRefs.set(value, el);
+}
+
+function unregisterNode(value: string) {
+  nodeRefs.delete(value);
+}
+
+const NAV_KEYS = [
+  'ArrowDown',
+  'ArrowUp',
+  'ArrowRight',
+  'ArrowLeft',
+  'Enter',
+  ' ',
+];
+
+function handleKeydown(value: string, evt: KeyboardEvent) {
+  if (!NAV_KEYS.includes(evt.key)) return;
+  const idx = visibleKeys.value.findIndex((v) => v.value === value);
+  if (idx === -1) return;
+  const current = visibleKeys.value[idx];
+
+  const focusRow = (row: VisibleNode | undefined) => {
+    if (row) nodeRefs.get(row.value)?.focus();
+  };
+
+  switch (evt.key) {
+    case 'ArrowDown': {
+      // 向后找第一个可用项（不环绕，末尾 clamp）
+      focusRow(visibleKeys.value.slice(idx + 1).find((v) => !v.disabled));
+      break;
+    }
+    case 'ArrowUp': {
+      const prev = [...visibleKeys.value.slice(0, idx)]
+        .reverse()
+        .find((v) => !v.disabled);
+      focusRow(prev);
+      break;
+    }
+    case 'ArrowRight': {
+      // 无子忽略；有子未展开则展开；已展开则进入第一个子节点（拍平后紧邻）
+      if (current.hasChildren && !current.expanded) {
+        toggle(value);
+      } else if (current.expanded) {
+        focusRow(visibleKeys.value[idx + 1]);
+      }
+      break;
+    }
+    case 'ArrowLeft': {
+      // 已展开则折叠；否则回到父节点（顶层无父不动）
+      if (current.expanded) {
+        toggle(value);
+      } else if (current.parent) {
+        focusRow(visibleKeys.value.find((v) => v.value === current.parent));
+      }
+      break;
+    }
+    case 'Enter':
+    case ' ': {
+      // 与点击走同一条 select()（含 disabled 拦截）；
+      // preventDefault 阻止 button 的原生 Space/Enter click 触发，避免双发
+      select(value);
+      break;
+    }
+  }
+  evt.preventDefault();
+}
+
 provide<TreeContext>('aura-tree', {
   isSelected: (value) => selected.value === value,
   isExpanded: (value) => expanded.value.has(value),
   toggle,
   select,
+  handleKeydown,
+  activeValue,
+  registerNode,
+  unregisterNode,
 });
 
 const cls = computed(() => prefixCls('tree'));

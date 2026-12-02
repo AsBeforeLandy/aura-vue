@@ -4,13 +4,17 @@
     :aria-level="level"
     :aria-expanded="hasChildren ? expanded : undefined"
     :aria-selected="selected"
+    :aria-disabled="node.disabled || undefined"
   >
     <button
+      ref="rowRef"
       type="button"
       :class="rowCls"
       :disabled="node.disabled"
+      :tabindex="tabIndex"
       :aria-label="node.label"
       @click="onSelect"
+      @keydown="onKeydown"
     >
       <!-- 展开 / 收起箭头：叶子节点留白对齐，保证同级标签纵向对齐 -->
       <span :class="prefixCls('tree-arrow')" aria-hidden="true">
@@ -46,7 +50,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, inject } from 'vue';
+import { computed, inject, onBeforeUnmount, onMounted, ref } from 'vue';
 import { classNames, prefixCls } from '@aura-vue/shared';
 import { type TreeContext, type TreeNode } from './types';
 
@@ -66,10 +70,35 @@ const hasChildren = computed(() => Boolean(props.node.children?.length));
 const expanded = computed(() => context?.isExpanded(props.node.value) ?? false);
 const selected = computed(() => context?.isSelected(props.node.value) ?? false);
 
+/**
+ * roving tabindex：锚点项 0、其余 -1；全禁用时整棵树键盘不可达。
+ * 上下文缺失（不通过 ATree 使用）时退回原生可聚焦。
+ */
+const tabIndex = computed(() =>
+  context ? (context.activeValue.value === props.node.value ? 0 : -1) : 0,
+);
+
+const rowRef = ref<HTMLButtonElement>();
+
+onMounted(() => {
+  if (rowRef.value && context) {
+    context.registerNode(props.node.value, rowRef.value);
+  }
+});
+
+onBeforeUnmount(() => {
+  context?.unregisterNode(props.node.value);
+});
+
 function onSelect() {
   context?.select(props.node.value);
   // 点选有子节点的节点时顺带切换展开（常见树交互）
   if (hasChildren.value) context?.toggle(props.node.value);
+}
+
+/** 键盘事件统一上抛给 ATree 处理（treeview 导航键位都在那里实现） */
+function onKeydown(evt: KeyboardEvent) {
+  context?.handleKeydown(props.node.value, evt);
 }
 
 const rowCls = computed(() =>

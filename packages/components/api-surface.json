@@ -4,6 +4,7 @@
     "AuraComponents",
     "Breadcrumb",
     "Button",
+    "Checkbox",
     "Collapse",
     "CollapseItem",
     "Divider",
@@ -16,6 +17,8 @@
     "Modal",
     "Popover",
     "Progress",
+    "Radio",
+    "RadioGroup",
     "Segmented",
     "Select",
     "Skeleton",
@@ -25,6 +28,7 @@
     "Switch",
     "Tabs",
     "Tag",
+    "Textarea",
     "Tooltip",
     "Tree",
     "Typography",
@@ -32,6 +36,7 @@
     "alertProps",
     "breadcrumbProps",
     "buttonProps",
+    "checkboxProps",
     "collapseItemProps",
     "collapseProps",
     "components",
@@ -47,6 +52,8 @@
     "modalProps",
     "popoverProps",
     "progressProps",
+    "radioGroupProps",
+    "radioProps",
     "segmentedProps",
     "selectProps",
     "skeletonProps",
@@ -56,6 +63,7 @@
     "switchProps",
     "tabsProps",
     "tagProps",
+    "textareaProps",
     "tooltipProps",
     "treeProps",
     "typographyProps",
@@ -605,6 +613,117 @@
         }
       },
       "emits": ["change", "error", "remove", "success", "update:fileList"]
+    },
+    "Checkbox": {
+      "props": {
+        "defaultIndeterminate": {
+          "type": ["Boolean"],
+          "default": false
+        },
+        "defaultValue": {
+          "type": ["Boolean"]
+        },
+        "disabled": {
+          "type": ["Boolean"],
+          "default": false
+        },
+        "indeterminate": {
+          "type": ["Boolean"]
+        },
+        "label": {
+          "type": ["String"],
+          "default": ""
+        },
+        "modelValue": {
+          "type": ["Boolean"]
+        }
+      },
+      "emits": ["change", "update:indeterminate", "update:modelValue"]
+    },
+    "Textarea": {
+      "props": {
+        "autoSize": {
+          "type": ["Boolean"],
+          "default": false
+        },
+        "defaultValue": {
+          "type": ["String"]
+        },
+        "disabled": {
+          "type": ["Boolean"],
+          "default": false
+        },
+        "maxlength": {
+          "type": ["Number"]
+        },
+        "modelValue": {
+          "type": ["String"]
+        },
+        "placeholder": {
+          "type": ["String"],
+          "default": ""
+        },
+        "rows": {
+          "type": ["Number"],
+          "default": 3
+        },
+        "showCount": {
+          "type": ["Boolean"],
+          "default": false
+        }
+      },
+      "emits": ["blur", "change", "update:modelValue"]
+    },
+    "Radio": {
+      "props": {
+        "defaultValue": {
+          "type": ["Number", "String"]
+        },
+        "disabled": {
+          "type": ["Boolean"],
+          "default": false
+        },
+        "label": {
+          "type": ["String"],
+          "default": ""
+        },
+        "modelValue": {
+          "type": ["Number", "String"]
+        },
+        "name": {
+          "type": ["String"]
+        },
+        "value": {
+          "type": ["Number", "String"],
+          "required": true
+        }
+      },
+      "emits": ["change", "update:modelValue"]
+    },
+    "RadioGroup": {
+      "props": {
+        "defaultValue": {
+          "type": ["Number", "String"]
+        },
+        "disabled": {
+          "type": ["Boolean"],
+          "default": false
+        },
+        "label": {
+          "type": ["String"]
+        },
+        "modelValue": {
+          "type": ["Number", "String"]
+        },
+        "name": {
+          "type": ["String"]
+        },
+        "vertical": {
+          "type": ["Boolean"],
+          "default": false
+        }
+      },
+      "emits": ["change", "update:modelValue"]
     }
   }
 }

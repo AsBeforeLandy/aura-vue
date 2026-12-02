@@ -24,6 +24,9 @@ import { Breadcrumb } from './breadcrumb';
 import { Collapse, CollapseItem } from './collapse';
 import { Tree } from './tree';
 import { Upload } from './upload';
+import { Checkbox } from './checkbox';
+import { Textarea } from './textarea';
+import { Radio, RadioGroup } from './radio';
 
 // 注意：Message 是命令式 API（函数调用），不是组件，
 // 不进 components 全量注册清单，仅通过下方 export * 对外提供。
@@ -53,6 +56,9 @@ export * from './breadcrumb';
 export * from './collapse';
 export * from './tree';
 export * from './upload';
+export * from './checkbox';
+export * from './textarea';
+export * from './radio';
 export * from './message';
 export * from './composables/use-controllable';
 
@@ -85,6 +91,10 @@ export const components = {
   CollapseItem,
   Tree,
   Upload,
+  Checkbox,
+  Textarea,
+  Radio,
+  RadioGroup,
 } as const;
 
 /**

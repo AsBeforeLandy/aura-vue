@@ -4,6 +4,75 @@ import tseslint from 'typescript-eslint';
 import pluginVue from 'eslint-plugin-vue';
 import prettierConfig from 'eslint-config-prettier';
 
+/**
+ * 自研规则：no-root-template-comment
+ *
+ * 背景：SFC <template> 顶层（根元素前/后）的 HTML 注释会被 Vue 编译器
+ * 计为根节点成员，形成「注释 = 多根组件」——inheritAttrs、类名透传、
+ * Teleport 等单根假设全部静默失效。本仓库 Spin/Segmented/Tabs 等组件
+ * 已三次靠测试失败抓出此问题，纯靠记忆不可靠，故以 lint 规则根治。
+ *
+ * eslint-plugin-vue 全量规则无覆盖（vue/comment-directive 只处理
+ * eslint-disable 指令；no-lone-template 针对孤 template），故自研。
+ *
+ * 检测逻辑（vue-eslint-parser AST，实测验证）：模板内注释收敛在
+ * `templateBody.comments`（顶层 ast.comments / getAllComments() 只含
+ * script 注释，不可用）；凡不被根元素 range 包含的模板注释——即根元素
+ * 前或后——一律报错。Vue 编译器对前后注释都计为 fragment 成员，
+ * 比「仅根节点前」覆盖更全。
+ */
+const noRootTemplateComment = {
+  meta: {
+    type: 'problem',
+    docs: {
+      description:
+        'disallow HTML comments outside the root element in <template>',
+    },
+    schema: [],
+    messages: {
+      unexpected:
+        '根元素外的注释会被 Vue 编译器计为根节点成员（形成多根组件）。移到 <template> 标签上方或并入根元素内。',
+    },
+  },
+  create(context) {
+    const services = context.sourceCode.parserServices;
+    if (!services?.defineTemplateBodyVisitor) return {};
+
+    return services.defineTemplateBodyVisitor({
+      "VElement[name='template'][parent.type='VDocumentFragment']"(
+        templateBody,
+      ) {
+        const rootEl = templateBody.children.find(
+          (child) => child.type === 'VElement',
+        );
+        if (!rootEl) return;
+
+        // templateBody.comments：vue-eslint-parser 收敛的全部注释（实测），
+        // 但其中混有 SFC 顶层注释（<template> 标签外，不参与编译、
+        // 不会被计为根成员）——用「range 完全落在 templateBody（即
+        // <template> 块）内」过滤掉它们，只检查块内注释。
+        for (const comment of templateBody.comments ?? []) {
+          const [commentStart, commentEnd] = comment.range;
+          const insideTemplateBlock =
+            commentStart >= templateBody.range[0] &&
+            commentEnd <= templateBody.range[1];
+          if (!insideTemplateBlock) continue;
+
+          const insideRoot =
+            commentStart >= rootEl.range[0] && commentEnd <= rootEl.range[1];
+          if (!insideRoot) {
+            context.report({
+              node: templateBody,
+              loc: comment.loc,
+              messageId: 'unexpected',
+            });
+          }
+        }
+      },
+    });
+  },
+};
+
 export default tseslint.config(
   {
     // 产物、缓存与第三方目录一律不检查。
@@ -109,6 +178,20 @@ export default tseslint.config(
     files: ['scripts/**/*.{js,mjs,ts}'],
     rules: {
       'no-console': 'off',
+    },
+  },
+
+  {
+    // 自研规则注册：全量 .vue 生效（docs demos 同样会踩多根注释坑，不豁免）。
+    // 必须位于 pluginVue 配置之后（保证 vue-eslint-parser 已接管解析）、
+    // prettierConfig 之前。
+    plugins: {
+      'aura-vue': {
+        rules: { 'no-root-template-comment': noRootTemplateComment },
+      },
+    },
+    rules: {
+      'aura-vue/no-root-template-comment': 'error',
     },
   },
 

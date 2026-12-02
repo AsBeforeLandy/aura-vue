@@ -1,5 +1,8 @@
 :root {
   --aura-color-primary: #7c3aed;
+  // 控件 hover 边框色：Checkbox / Radio 等共享，且暗色需提亮一档保证对比，
+  // 符合「多组件共享 + 亮暗成对派生」的进令牌层标准。
+  --aura-color-primary-hover: #8b5cf6;
   --aura-color-success: #22c55e;
   --aura-color-warning: #f59e0b;
   --aura-color-danger: #ef4444;
@@ -74,6 +77,26 @@
 }
 
 /**
+ * 视觉隐藏但保留可访问性的通用工具类。
+ *
+ * 使用场景：被自绘控件替代的原生 input（Checkbox/Radio）、
+ * 组型控件的 visually-hidden 组标签（RadioGroup label）、
+ * 仅面向读屏的 live region（Textarea 字数上限播报）。
+ * 语义（焦点序 / 读屏朗读）完全保留，只隐藏像素。
+ */
+.aura-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/**
  * 暗色主题下的表面层令牌。
  *
  * 颜色 / 文本类令牌由各组件的 html.dark 块带 fallback 自理，
@@ -82,6 +105,8 @@
 html.dark {
   --aura-bg-soft: #26232f;
   --aura-primary-soft: #312a4a;
+  // 暗底上 #8b5cf6 对比不足，hover 色提亮一档
+  --aura-color-primary-hover: #a78bfa;
   --aura-selection-bg: rgba(124, 58, 237, 0.45);
 
   // 暗色下语义色转为亮色文字、柔和表面随之加深一档
