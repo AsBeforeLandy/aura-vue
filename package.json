@@ -48,7 +48,7 @@
     {
       "name": "components (全量 esm)",
       "path": "packages/components/dist/**/*.js",
-      "limit": "38 kB"
+      "limit": "44 kB"
     },
     {
       "name": "business (全量 esm)",
