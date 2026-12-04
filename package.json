@@ -48,12 +48,12 @@
     {
       "name": "components (全量 esm)",
       "path": "packages/components/dist/**/*.js",
-      "limit": "44 kB"
+      "limit": "36 kB"
     },
     {
       "name": "business (全量 esm)",
       "path": "packages/business/dist/**/*.js",
-      "limit": "32 kB"
+      "limit": "28 kB"
     }
   ],
   "keywords": [
@@ -73,6 +73,7 @@
     "@playwright/test": "^1.63.0",
     "@size-limit/file": "^11.1.6",
     "@types/node": "^20.17.10",
+    "esbuild": "0.21.5",
     "eslint": "^9.17.0",
     "eslint-config-prettier": "^9.1.0",
     "eslint-plugin-vue": "^9.32.0",

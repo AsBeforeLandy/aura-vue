@@ -12,6 +12,7 @@ importers:
       '@playwright/test': ^1.63.0
       '@size-limit/file': ^11.1.6
       '@types/node': ^20.17.10
+      esbuild: 0.21.5
       eslint: ^9.17.0
       eslint-config-prettier: ^9.1.0
       eslint-plugin-vue: ^9.32.0
@@ -32,6 +33,7 @@ importers:
       '@playwright/test': 1.63.0
       '@size-limit/file': 11.2.0_size-limit@11.2.0
       '@types/node': 20.19.43
+      esbuild: 0.21.5
       eslint: 9.39.5
       eslint-config-prettier: 9.1.2_eslint@9.39.5
       eslint-plugin-vue: 9.33.0_eslint@9.39.5

@@ -47,7 +47,7 @@
     "access": "public"
   },
   "scripts": {
-    "build": "vite build && node ../../scripts/postbuild-dts.mjs",
+    "build": "vite build && node ../../scripts/postbuild-dts.mjs && node ../../scripts/postbuild-minify.mjs",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "prepublishOnly": "pnpm build"
