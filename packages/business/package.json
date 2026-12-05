@@ -52,7 +52,7 @@
   "scripts": {
     "build": "vite build && node ../../scripts/postbuild-dts.mjs && node ../../scripts/postbuild-minify.mjs",
     "test": "vitest run",
-    "test:coverage": "vitest run --coverage",
+    "test:coverage": "vitest run --coverage --no-file-parallelism",
     "prepublishOnly": "pnpm build"
   },
   "peerDependencies": {
