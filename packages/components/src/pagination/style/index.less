@@ -1,0 +1,172 @@
+@import '../../style/base.less';
+
+.aura-pagination {
+  display: flex;
+  align-items: center;
+  gap: var(--aura-space-small);
+  font-size: 14px;
+
+  &--disabled {
+    cursor: not-allowed;
+  }
+
+  // ── 页码 / prev / next 公共盒 ──
+  // 无边框纯文字（antd 惯例的「轻导航」密度）：边界感由 hover 底色补足，
+  // 当前页主色填充与 Checkbox/Radio 的「主色选中」语言同构
+  &-item,
+  &-prev,
+  &-next {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-width: 32px;
+    height: 32px;
+    padding: 0 var(--aura-space-small);
+    border: none;
+    border-radius: var(--aura-radius);
+    background: transparent;
+    color: var(--aura-text);
+    font-size: 14px;
+    font-family: inherit;
+    cursor: pointer;
+    outline: none;
+    transition: background-color var(--aura-duration-fast) var(--aura-easing);
+
+    &:focus-visible {
+      outline: 2px solid var(--aura-color-primary);
+      outline-offset: 2px;
+    }
+
+    &:disabled {
+      color: var(--aura-text-secondary);
+      cursor: not-allowed;
+      background: transparent;
+    }
+  }
+
+  &-item:hover,
+  &-prev:hover,
+  &-next:hover {
+    &:not(:disabled) {
+      background: var(--aura-bg-soft);
+    }
+  }
+
+  &-item--active,
+  &-item--active:hover {
+    background: var(--aura-color-primary);
+    color: #fff;
+    font-weight: 500;
+    cursor: default;
+  }
+
+  &-prev,
+  &-next {
+    svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  &-list {
+    display: flex;
+    align-items: center;
+    gap: var(--aura-space-small);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &-ellipsis {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 32px;
+    color: var(--aura-text-secondary);
+    cursor: default;
+    user-select: none;
+  }
+
+  // ── 元信息与辅助段 ──
+  &-total {
+    color: var(--aura-text-secondary);
+    white-space: nowrap;
+    // 独立信息块（非操作段成员）：与后续段间距加大一档
+    margin-right: var(--aura-space-large);
+  }
+
+  &-size-changer {
+    max-width: 72px;
+    min-width: 68px;
+    width: 68px;
+  }
+
+  &-jumper,
+  &-simple-text {
+    color: var(--aura-text-secondary);
+    white-space: nowrap;
+  }
+
+  &-jumper-input,
+  &-simple-text &-jumper-input {
+    box-sizing: border-box;
+    width: 56px;
+    height: 32px;
+    margin: 0 var(--aura-space-small);
+    padding: 0 4px;
+    border: 1px solid var(--aura-border-color);
+    border-radius: var(--aura-radius);
+    background: var(--aura-bg);
+    color: var(--aura-text);
+    font-size: 14px;
+    font-family: inherit;
+    text-align: center;
+    outline: none;
+    transition: border-color var(--aura-duration-base) var(--aura-easing);
+
+    &:focus {
+      border-color: var(--aura-color-primary);
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+  }
+
+  // simple 输入框稍窄（当前页 1-4 位）
+  &-simple-text &-jumper-input {
+    width: 48px;
+  }
+
+  // ── sm 档：28px 高 / 12px 字号 / min-width 28px ──
+  &--sm {
+    font-size: 12px;
+
+    .aura-pagination-item,
+    .aura-pagination-prev,
+    .aura-pagination-next {
+      min-width: 28px;
+      height: 28px;
+      font-size: 12px;
+    }
+
+    .aura-pagination-ellipsis {
+      min-width: 28px;
+      height: 28px;
+    }
+
+    .aura-pagination-jumper-input,
+    .aura-pagination-simple-text .aura-pagination-jumper-input {
+      height: 28px;
+      font-size: 12px;
+    }
+
+    .aura-pagination-total,
+    .aura-pagination-jumper,
+    .aura-pagination-simple-text {
+      font-size: 12px;
+    }
+  }
+}

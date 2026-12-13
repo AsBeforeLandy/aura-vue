@@ -5,6 +5,7 @@
       type="button"
       :class="triggerCls"
       :disabled="disabled"
+      :aria-label="ariaLabel"
       aria-haspopup="listbox"
       :aria-expanded="open"
       @click="toggle"
@@ -83,6 +84,7 @@ const displayLabel = computed(() => {
 const wrapperCls = computed(() =>
   classNames(
     prefixCls('select'),
+    props.size === 'sm' && prefixCls('select--sm'),
     props.disabled && prefixCls('select--disabled'),
   ),
 );

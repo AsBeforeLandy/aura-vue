@@ -106,8 +106,15 @@ import type { CheckboxProps, CheckboxEmits } from '@aura-vue/components';
 
 处于 FormItem 内时自动接入校验：值变化触发 `change` 类规则，校验失败后 `aria-invalid` 与错误文案自动接线。详见 [Form 表单](/components/form)。
 
+## 组合使用
+
+放在 CheckboxGroup 内（带 `value`）即成为组员：选中状态由组值（数组）驱动、
+校验由组统一触发。组内置 `checkAll` 时，全选框的选中 / 半选 / 禁用均自动派生。
+详见 [CheckboxGroup 多选组](/components/checkbox-group)。
+
 ## 相关文档
 
+- [CheckboxGroup 多选组](/components/checkbox-group) — 多选集合
 - [Radio 单选框](/components/radio) — 单选场景
 - [Switch 开关](/components/switch) — 即时布尔切换
 - [Form 表单](/components/form) — 声明式校验

@@ -4,11 +4,16 @@
       ref="inputRef"
       type="checkbox"
       :class="[prefixCls('checkbox-input'), 'aura-visually-hidden']"
-      :checked="!!model"
-      :disabled="disabled"
-      :aria-invalid="formItemHook?.hasError || undefined"
+      :data-value="value !== undefined ? String(value) : undefined"
+      :checked="!!isChecked"
+      :disabled="isDisabled"
+      :aria-invalid="group ? undefined : formItemHook?.hasError || undefined"
       :aria-describedby="
-        formItemHook?.hasError ? formItemHook.errorId : undefined
+        group
+          ? undefined
+          : formItemHook?.hasError
+            ? formItemHook.errorId
+            : undefined
       "
       @change="onChange"
     />
@@ -35,6 +40,7 @@ import { computed, inject, onMounted, ref, watchEffect } from 'vue';
 import { classNames, prefixCls } from '@aura-vue/shared';
 import { useControllable } from '../composables/use-controllable';
 import { formItemHookKey } from '../form/context';
+import { checkboxGroupKey } from './context';
 import { checkboxProps, type CheckboxEmits } from './types';
 import './style/index.less';
 
@@ -46,6 +52,26 @@ const emit = defineEmits<CheckboxEmits>();
 const model = useControllable<boolean>(props, emit);
 /** 处于 FormItem 内时自动接入表单校验（change 型） */
 const formItemHook = inject(formItemHookKey, null);
+
+const group = inject(checkboxGroupKey, null);
+
+/**
+ * 组员身份：组树内**且带 value**。value 缺失的 Checkbox（组内置
+ * check-all 即此形态）按独立模式运行——组用受控 props 驱动它，
+ * 不进组值集合；组树内的 aria-invalid/aria-describedby 一律不输出
+ * （组容器统一接线），避免读屏重复宣告。
+ */
+const isGroupMember = computed(() => !!group && props.value !== undefined);
+
+const isChecked = computed(() =>
+  isGroupMember.value
+    ? group!.isIncluded(props.value as string | number)
+    : !!model.value,
+);
+
+const isDisabled = computed(
+  () => props.disabled || (isGroupMember.value && group!.disabled.value),
+);
 
 /**
  * 半选双轨（事件名 update:indeterminate 与 useControllable 的固定签名
@@ -70,8 +96,8 @@ const cls = computed(() =>
     // --indeterminate 优先于 --checked：两者互斥输出（验收断言依据）
     isIndeterminate.value
       ? prefixCls('checkbox--indeterminate')
-      : !!model.value && prefixCls('checkbox--checked'),
-    props.disabled && prefixCls('checkbox--disabled'),
+      : isChecked.value && prefixCls('checkbox--checked'),
+    isDisabled.value && prefixCls('checkbox--disabled'),
   ),
 );
 
@@ -98,7 +124,7 @@ onMounted(() => {
 /** 受控模式下 DOM 勾选态必须立即复位为受控值（外部不更新则显示不变） */
 function syncChecked() {
   if (inputRef.value) {
-    inputRef.value.checked = !!model.value;
+    inputRef.value.checked = isChecked.value;
   }
 }
 
@@ -108,14 +134,19 @@ function syncChecked() {
  * 避免父层不更新 indeterminate 时视觉卡在半选。
  */
 function onChange(evt: Event) {
-  if (props.disabled) return;
+  if (isDisabled.value) return;
   const checked = (evt.target as HTMLInputElement).checked;
-  model.value = checked;
-  if (isIndeterminate.value) {
-    isIndeterminate.value = false;
+  if (isGroupMember.value) {
+    // 组员：切换走组 emit 点（组统一触发 FormItem 校验，子项不重复触发）
+    group!.onToggle(props.value as string | number, checked);
+  } else {
+    model.value = checked;
+    if (isIndeterminate.value) {
+      isIndeterminate.value = false;
+    }
+    formItemHook?.onControlChange();
   }
   syncChecked();
-  formItemHook?.onControlChange();
   emit('change', checked);
 }
 </script>

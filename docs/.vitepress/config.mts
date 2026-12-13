@@ -126,10 +126,15 @@ export default defineConfig({
             { text: 'Input 输入框', link: '/components/input' },
             { text: 'Textarea 多行输入', link: '/components/textarea' },
             { text: 'Checkbox 多选框', link: '/components/checkbox' },
+            {
+              text: 'CheckboxGroup 多选组',
+              link: '/components/checkbox-group',
+            },
             { text: 'Radio 单选框', link: '/components/radio' },
             { text: 'Select 选择器', link: '/components/select' },
             { text: 'Switch 开关', link: '/components/switch' },
             { text: 'Upload 上传', link: '/components/upload' },
+            { text: 'Pagination 分页器', link: '/components/pagination' },
           ],
         },
         {

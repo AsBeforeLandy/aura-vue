@@ -192,3 +192,35 @@ describe('Select - 异常场景', () => {
     removeSpy.mockRestore();
   });
 });
+
+describe('Select size / ariaLabel（第八批新增）', () => {
+  it('size=sm 输出 --sm 修饰符；默认 middle 无该类', () => {
+    const sm = mountSelect({ options: ['a'], size: 'sm' });
+    expect(sm.find('.aura-select--sm').exists()).toBe(true);
+
+    const md = mountSelect({ options: ['a'] });
+    expect(md.find('.aura-select--sm').exists()).toBe(false);
+  });
+
+  it('ariaLabel 落在触发按钮上而非根 div', () => {
+    const wrapper = mountSelect({
+      options: ['a'],
+      ariaLabel: '每页条数',
+    });
+
+    expect(wrapper.find('.aura-select-trigger').attributes('aria-label')).toBe(
+      '每页条数',
+    );
+    expect(
+      wrapper.find('.aura-select').attributes('aria-label'),
+    ).toBeUndefined();
+  });
+
+  it('未传 ariaLabel 时不输出属性', () => {
+    const wrapper = mountSelect({ options: ['a'] });
+
+    expect(
+      wrapper.find('.aura-select-trigger').attributes('aria-label'),
+    ).toBeUndefined();
+  });
+});

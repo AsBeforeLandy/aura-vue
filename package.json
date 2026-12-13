@@ -2,7 +2,7 @@
   "name": "aura-vue",
   "version": "0.0.0",
   "private": true,
-  "description": "Aura Vue —— Vue3 基础组件 + 业务组件库（pnpm monorepo）",
+  "description": "Aura Vue \u2014\u2014 Vue3 \u57fa\u7840\u7ec4\u4ef6 + \u4e1a\u52a1\u7ec4\u4ef6\u5e93\uff08pnpm monorepo\uff09",
   "packageManager": "pnpm@7.33.7",
   "engines": {
     "node": ">=24"
@@ -46,12 +46,12 @@
   },
   "size-limit": [
     {
-      "name": "components (全量 esm)",
+      "name": "components (\u5168\u91cf esm)",
       "path": "packages/components/dist/**/*.js",
-      "limit": "36 kB"
+      "limit": "38 kB"
     },
     {
-      "name": "business (全量 esm)",
+      "name": "business (\u5168\u91cf esm)",
       "path": "packages/business/dist/**/*.js",
       "limit": "28 kB"
     }

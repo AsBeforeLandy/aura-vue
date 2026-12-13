@@ -104,3 +104,24 @@
     color: var(--aura-text-secondary);
   }
 }
+
+// ── CheckboxGroup ──
+.aura-checkbox-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  // 横排项间距 16px——与 RadioGroup 横排一致（两种选择控件混排时间距语言统一）
+  column-gap: var(--aura-space-large);
+  row-gap: var(--aura-space-small);
+
+  &--vertical {
+    flex-direction: column;
+    // 竖排行距 8px：多选清单密度优先（权限/标签清单），有意不照搬
+    // RadioGroup 的 32px 行高——10 项清单按 32px 会撑到 320px 高
+    column-gap: 0;
+  }
+
+  &--disabled {
+    cursor: not-allowed;
+  }
+}
