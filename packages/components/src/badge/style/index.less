@@ -1,0 +1,233 @@
+@import '../../style/base.less';
+
+// ── Badge 徽标形态 ──
+.aura-badge {
+  position: relative;
+  display: inline-block;
+  line-height: 1;
+
+  // 无 children：独立行内形态（徽标不绝对定位，点/数字 + 可选文本并排）
+  &--standalone {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--aura-space-small);
+  }
+}
+
+.aura-badge-sup {
+  position: absolute;
+  top: 0;
+  inset-inline-end: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--aura-color-danger);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 16px;
+  white-space: nowrap;
+  transform: translate(50%, -50%);
+  pointer-events: none;
+
+  &--small {
+    min-width: 14px;
+    height: 14px;
+    padding: 0 4px;
+    font-size: 10px;
+    line-height: 14px;
+  }
+
+  &--dot {
+    min-width: 6px;
+    width: 6px;
+    height: 6px;
+    padding: 0;
+  }
+
+  // 独立形态：徽标回到行内（不绝对定位）
+  .aura-badge--standalone & {
+    position: static;
+    transform: none;
+  }
+
+  // 颜色档位（不传 variant 默认 danger 红——未读计数惯性）
+  &--default {
+    background: var(--aura-bg-soft);
+    color: var(--aura-text);
+  }
+
+  &--success {
+    background: var(--aura-color-success);
+  }
+
+  &--warning {
+    background: var(--aura-color-warning);
+  }
+
+  &--error {
+    background: var(--aura-color-danger);
+  }
+
+  &--info {
+    background: var(--aura-color-primary);
+  }
+
+  // 数字变化 pop（--aura-duration-fast = 0.15s）
+  &--pop {
+    animation: aura-badge-pop var(--aura-duration-fast) var(--aura-easing);
+  }
+}
+
+@keyframes aura-badge-pop {
+  0% {
+    transform: translate(50%, -50%) scale(1.2);
+  }
+
+  100% {
+    transform: translate(50%, -50%) scale(1);
+  }
+}
+
+// 独立形态下 pop 不应带 translate（覆盖 keyframes 的位移会错位——用 scale 变量方案？
+// 简化：独立形态 pop 再定义一组 keyframes）
+.aura-badge--standalone .aura-badge-sup--pop {
+  animation-name: aura-badge-pop-static;
+}
+
+@keyframes aura-badge-pop-static {
+  0% {
+    transform: scale(1.2);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+// ── Badge status 状态点形态 ──
+.aura-badge-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--aura-space-small);
+  line-height: 1;
+}
+
+.aura-badge-status-text {
+  font-size: 14px;
+  color: var(--aura-text);
+}
+
+.aura-badge-status-dot {
+  position: relative;
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--aura-text-secondary);
+
+  &--success {
+    background: var(--aura-color-success);
+  }
+
+  &--warning {
+    background: var(--aura-color-warning);
+  }
+
+  &--error {
+    background: var(--aura-color-danger);
+  }
+
+  &--processing {
+    background: var(--aura-color-primary);
+
+    // 脉冲环（::after transform 环走合成层，不用 box-shadow 呼吸）
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border: 1px solid var(--aura-color-primary);
+      border-radius: 50%;
+      animation: aura-badge-pulse calc(var(--aura-duration-base) * 6) linear
+        infinite;
+    }
+  }
+}
+
+@keyframes aura-badge-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+// 令牌归零对 infinite 动画无效，必须显式关
+@media (prefers-reduced-motion: reduce) {
+  .aura-badge-status-dot--processing::after {
+    animation: none;
+  }
+
+  .aura-badge-sup--pop {
+    animation: none;
+  }
+}
+
+// ── BadgeRibbon ──
+.aura-badge-ribbon {
+  position: relative;
+}
+
+.aura-badge-ribbon-band {
+  position: absolute;
+  top: 8px;
+  inset-inline-end: 8px;
+  box-sizing: border-box;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: var(--aura-radius);
+  background: var(--aura-color-primary);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 24px;
+  white-space: nowrap;
+
+  &--start {
+    inset-inline-end: auto;
+    inset-inline-start: 8px;
+  }
+
+  &--default {
+    background: var(--aura-bg-soft);
+    color: var(--aura-text);
+  }
+
+  &--success {
+    background: var(--aura-color-success);
+  }
+
+  &--warning {
+    // 白字在 #f59e0b 上对比不足，用深字
+    background: var(--aura-color-warning);
+    color: var(--aura-text);
+  }
+
+  &--error {
+    background: var(--aura-color-danger);
+  }
+
+  &--info {
+    background: var(--aura-color-primary);
+  }
+}

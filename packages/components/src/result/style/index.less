@@ -1,0 +1,89 @@
+@import '../../style/base.less';
+
+.aura-result {
+  box-sizing: border-box;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 32px 24px;
+  text-align: center;
+
+  &-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+
+  &-glyph {
+    width: 24px;
+    height: 24px;
+  }
+
+  // 四型：48px 柔底圆环 + 24px glyph（柔底见 base.less 十六进制 soft 令牌）
+  &--success &-icon,
+  &--error &-icon,
+  &--warning &-icon,
+  &--info &-icon {
+    width: 48px;
+    height: 48px;
+    margin-inline: auto;
+    border-radius: 50%;
+  }
+
+  &--success &-icon {
+    background: var(--aura-color-success-soft);
+    color: var(--aura-color-success);
+  }
+
+  &--error &-icon {
+    background: var(--aura-color-danger-soft);
+    color: var(--aura-color-danger);
+  }
+
+  &--warning &-icon {
+    background: var(--aura-color-warning-soft);
+    color: var(--aura-color-warning);
+  }
+
+  &--info &-icon {
+    background: var(--aura-primary-soft);
+    color: var(--aura-color-primary);
+  }
+
+  // 数字型（404/403/500）：纯数字大号字形，无圆底（状态色统一次级灰）
+  &-numeric {
+    font-size: 48px;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--aura-text-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  &-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--aura-text);
+  }
+
+  &-subtitle {
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--aura-text-secondary);
+  }
+
+  &-extra {
+    display: flex;
+    justify-content: center;
+    gap: var(--aura-space-small);
+    margin-top: 24px;
+  }
+
+  // children 内容区默认左对齐（块级正文/表格需要正文对齐）
+  &-content {
+    margin-top: 24px;
+    text-align: left;
+  }
+}

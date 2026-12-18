@@ -2,8 +2,15 @@
   "exports": [
     "Alert",
     "AuraComponents",
+    "Avatar",
+    "AvatarGroup",
+    "Badge",
+    "BadgeRibbon",
     "Breadcrumb",
     "Button",
+    "Card",
+    "CardGrid",
+    "CardMeta",
     "Checkbox",
     "CheckboxGroup",
     "Collapse",
@@ -21,6 +28,8 @@
     "Progress",
     "Radio",
     "RadioGroup",
+    "Rate",
+    "Result",
     "Segmented",
     "Select",
     "Skeleton",
@@ -36,9 +45,16 @@
     "Typography",
     "Upload",
     "alertProps",
+    "avatarGroupProps",
+    "avatarProps",
+    "badgeProps",
+    "badgeRibbonProps",
     "breadcrumbProps",
     "buildPagerSegments",
     "buttonProps",
+    "cardGridProps",
+    "cardMetaProps",
+    "cardProps",
     "checkboxGroupProps",
     "checkboxProps",
     "clampPage",
@@ -55,14 +71,19 @@
     "formProps",
     "inputProps",
     "modalProps",
+    "normalizeCount",
     "paginationProps",
     "popoverProps",
     "progressProps",
     "radioGroupProps",
     "radioProps",
+    "rateGeometry",
+    "rateProps",
+    "resultProps",
     "segmentedProps",
     "selectProps",
     "skeletonProps",
+    "snapRateValue",
     "spaceProps",
     "spinProps",
     "stepsProps",
@@ -822,6 +843,227 @@
         }
       },
       "emits": ["change", "update:current", "update:pageSize"]
+    },
+    "Avatar": {
+      "props": {
+        "alt": {
+          "type": ["String"]
+        },
+        "shape": {
+          "type": ["String"],
+          "default": "circle"
+        },
+        "size": {
+          "type": ["Number", "String"],
+          "default": "md"
+        },
+        "src": {
+          "type": ["String"]
+        },
+        "variant": {
+          "type": ["String"],
+          "default": "default"
+        }
+      },
+      "emits": []
+    },
+    "AvatarGroup": {
+      "props": {
+        "ariaLabel": {
+          "type": ["String"]
+        },
+        "maxCount": {
+          "type": ["Number"]
+        },
+        "shape": {
+          "type": ["String"]
+        },
+        "size": {
+          "type": ["Number", "String"]
+        }
+      },
+      "emits": []
+    },
+    "Badge": {
+      "props": {
+        "ariaLabel": {
+          "type": ["String"]
+        },
+        "count": {
+          "type": ["Number", "String"]
+        },
+        "dot": {
+          "type": ["Boolean"],
+          "default": false
+        },
+        "offset": {
+          "type": ["Array"]
+        },
+        "overflowCount": {
+          "type": ["Number"],
+          "default": 99
+        },
+        "showZero": {
+          "type": ["Boolean"],
+          "default": false
+        },
+        "size": {
+          "type": ["String"],
+          "default": "default"
+        },
+        "status": {
+          "type": ["String"]
+        },
+        "text": {
+          "type": ["String"]
+        },
+        "variant": {
+          "type": ["String"]
+        }
+      },
+      "emits": []
+    },
+    "BadgeRibbon": {
+      "props": {
+        "color": {
+          "type": ["String"]
+        },
+        "placement": {
+          "type": ["String"],
+          "default": "end"
+        },
+        "text": {
+          "type": ["String"],
+          "default": ""
+        },
+        "variant": {
+          "type": ["String"],
+          "default": "primary"
+        }
+      },
+      "emits": []
+    },
+    "Card": {
+      "props": {
+        "activeTabKey": {
+          "type": ["String"]
+        },
+        "ariaLabel": {
+          "type": ["String"]
+        },
+        "defaultActiveTabKey": {
+          "type": ["String"]
+        },
+        "hoverable": {
+          "type": ["Boolean"],
+          "default": false
+        },
+        "loading": {
+          "type": ["Boolean"],
+          "default": false
+        },
+        "size": {
+          "type": ["String"],
+          "default": "md"
+        },
+        "tabList": {
+          "type": ["Array"],
+          "default": "[function]"
+        },
+        "title": {
+          "type": ["String"],
+          "default": ""
+        },
+        "variant": {
+          "type": ["String"],
+          "default": "default"
+        }
+      },
+      "emits": ["update:activeTabKey"]
+    },
+    "CardMeta": {
+      "props": {
+        "description": {
+          "type": ["String"],
+          "default": ""
+        },
+        "title": {
+          "type": ["String"],
+          "default": ""
+        }
+      },
+      "emits": []
+    },
+    "CardGrid": {
+      "props": {
+        "columns": {
+          "type": ["Number"],
+          "default": 3
+        }
+      },
+      "emits": []
+    },
+    "Result": {
+      "props": {
+        "status": {
+          "type": ["String"],
+          "default": "info"
+        },
+        "subtitle": {
+          "type": ["String"],
+          "default": ""
+        },
+        "title": {
+          "type": ["String"],
+          "default": ""
+        },
+        "titleLevel": {
+          "type": ["Number"],
+          "default": 2
+        }
+      },
+      "emits": []
+    },
+    "Rate": {
+      "props": {
+        "allowClear": {
+          "type": ["Boolean"],
+          "default": true
+        },
+        "allowHalf": {
+          "type": ["Boolean"],
+          "default": false
+        },
+        "ariaLabel": {
+          "type": ["String"]
+        },
+        "count": {
+          "type": ["Number"],
+          "default": 5
+        },
+        "defaultValue": {
+          "type": ["Number"]
+        },
+        "disabled": {
+          "type": ["Boolean"],
+          "default": false
+        },
+        "name": {
+          "type": ["String"]
+        },
+        "readonly": {
+          "type": ["Boolean"],
+          "default": false
+        },
+        "size": {
+          "type": ["String"],
+          "default": "md"
+        },
+        "value": {
+          "type": ["Number"]
+        }
+      },
+      "emits": ["change", "hover-change", "update:value"]
     }
   }
 }

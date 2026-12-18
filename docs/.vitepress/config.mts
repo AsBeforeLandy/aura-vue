@@ -88,7 +88,6 @@ export default defineConfig({
           text: '通用',
           items: [
             { text: 'Button 按钮', link: '/components/button' },
-            { text: 'Input 输入框', link: '/components/input' },
             { text: 'Collapse 折叠面板', link: '/components/collapse' },
           ],
         },
@@ -112,6 +111,9 @@ export default defineConfig({
         {
           text: '数据展示',
           items: [
+            { text: 'Avatar 头像', link: '/components/avatar' },
+            { text: 'Badge 徽标', link: '/components/badge' },
+            { text: 'Card 卡片', link: '/components/card' },
             { text: 'Tag 标签', link: '/components/tag' },
             { text: 'Typography 排版', link: '/components/typography' },
             { text: 'Empty 空状态', link: '/components/empty' },
@@ -131,6 +133,7 @@ export default defineConfig({
               link: '/components/checkbox-group',
             },
             { text: 'Radio 单选框', link: '/components/radio' },
+            { text: 'Rate 评分', link: '/components/rate' },
             { text: 'Select 选择器', link: '/components/select' },
             { text: 'Switch 开关', link: '/components/switch' },
             { text: 'Upload 上传', link: '/components/upload' },
@@ -143,6 +146,7 @@ export default defineConfig({
             { text: 'Modal 对话框', link: '/components/modal' },
             { text: 'Drawer 抽屉', link: '/components/drawer' },
             { text: 'Alert 提醒', link: '/components/alert' },
+            { text: 'Result 结果页', link: '/components/result' },
             { text: 'Message 全局消息', link: '/components/message' },
             { text: 'Spin 加载中', link: '/components/spin' },
             { text: 'Tooltip 文字提示', link: '/components/tooltip' },

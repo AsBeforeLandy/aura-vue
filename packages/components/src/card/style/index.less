@@ -1,0 +1,259 @@
+@import '../../style/base.less';
+
+.aura-card {
+  position: relative;
+  box-sizing: border-box;
+  // 内边距 / 标题字号随 size 档位（sm 12 / md 16 / lg 24）
+  --card-pad: 16px;
+  --card-title-size: 16px;
+  border: 1px solid var(--aura-border-color);
+  border-radius: var(--aura-radius);
+  background: var(--aura-bg);
+  overflow: hidden;
+  transition: box-shadow var(--aura-duration-base) var(--aura-easing);
+
+  &--sm {
+    --card-pad: 12px;
+    --card-title-size: 14px;
+  }
+
+  &--md {
+    --card-pad: 16px;
+    --card-title-size: 16px;
+  }
+
+  &--lg {
+    --card-pad: 24px;
+    --card-title-size: 18px;
+  }
+
+  // outlined：透明底（用于非白底表面）
+  &--outlined {
+    background: transparent;
+  }
+
+  // elevated：无边框（1px 透明位保布局不跳）+ 表面阴影（全库统一档位，不新设卡片专属阴影）
+  &--elevated {
+    border-color: transparent;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  }
+
+  // hoverable：仅阴影淡入（不位移——密排卡片上位移会抖动且可能被父级裁剪）
+  &--hoverable {
+    cursor: pointer;
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+
+    &:hover {
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+    }
+  }
+
+  // ── 头部 ──
+  &-head {
+    display: flex;
+    align-items: center;
+    padding: var(--card-pad) var(--card-pad) 0;
+  }
+
+  &-title {
+    flex: 1;
+    min-width: 0;
+    font-size: var(--card-title-size);
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--aura-text);
+  }
+
+  &-extra {
+    margin-inline-start: auto;
+    font-size: 14px;
+    color: var(--aura-text-secondary);
+    transition: color var(--aura-duration-fast) var(--aura-easing);
+
+    &:hover {
+      color: var(--aura-color-primary-hover);
+    }
+  }
+
+  // ── tabs 模式 ──
+  &-tabs {
+    display: flex;
+    gap: 24px;
+    padding: 0 var(--card-pad);
+  }
+
+  &-tab {
+    position: relative;
+    padding: 12px 0;
+    border: none;
+    background: transparent;
+    color: var(--aura-text);
+    font-size: 14px;
+    font-family: inherit;
+    line-height: 1.4;
+    cursor: pointer;
+    outline: none;
+    transition: color var(--aura-duration-fast) var(--aura-easing);
+
+    &:hover:not(:disabled) {
+      color: var(--aura-color-primary-hover);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--aura-color-primary);
+      outline-offset: 2px;
+    }
+
+    &:disabled {
+      color: var(--aura-text-secondary);
+      cursor: not-allowed;
+    }
+
+    // 激活：主色文字 + 500 + 底部 2px 主色下划线（与 Tabs 组件语言一致）
+    &--active {
+      color: var(--aura-color-primary);
+      font-weight: 500;
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset-inline: 0;
+        bottom: 0;
+        height: 2px;
+        background: var(--aura-color-primary);
+      }
+    }
+  }
+
+  // ── 主体 ──
+  &-body {
+    padding: var(--card-pad);
+  }
+
+  // ── cover 全宽 ──
+  .aura-card-cover {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+  }
+
+  // ── actions 底栏 ──
+  &-actions {
+    display: flex;
+    align-items: stretch;
+    border-top: 1px solid var(--aura-border-color);
+
+    > * {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+      gap: 4px;
+      padding: 12px 0;
+      border: none;
+      background: transparent;
+      color: var(--aura-text);
+      font-size: 14px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: color var(--aura-duration-fast) var(--aura-easing);
+
+      &:hover:not(:disabled) {
+        color: var(--aura-color-primary);
+      }
+
+      &:disabled {
+        color: var(--aura-text-secondary);
+        cursor: not-allowed;
+      }
+    }
+  }
+
+  &--sm &-actions > * {
+    padding: 8px 0;
+  }
+
+  &--lg &-actions > * {
+    padding: 16px 0;
+  }
+
+  // ── loading 骨架 ──
+  &-skeleton {
+    padding: var(--card-pad);
+  }
+
+  &-skeleton-title {
+    width: 40%;
+    height: 16px;
+    margin-bottom: 12px;
+    border-radius: 4px;
+    background: var(--aura-bg-soft);
+  }
+
+  &-skeleton-row {
+    height: 16px;
+    margin-bottom: 12px;
+    border-radius: 4px;
+    background: var(--aura-bg-soft);
+
+    &--short {
+      width: 60%;
+      margin-bottom: 0;
+    }
+  }
+
+  // ── CardMeta ──
+  &-meta {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--aura-space-large);
+    margin-bottom: 12px;
+
+    &-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    &-title {
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--aura-text);
+    }
+
+    &-description {
+      margin-top: 4px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--aura-text-secondary);
+    }
+  }
+
+  // ── CardGrid：双 box-shadow 分隔线（田字格连续分割）──
+  &-grid {
+    display: flex;
+    flex-wrap: wrap;
+    overflow: hidden;
+    // 撑满卡片宽（抵消 body padding）
+    margin: calc(var(--card-pad) * -1);
+  }
+
+  &-grid-item {
+    flex: 1 0 calc(100% / var(--card-grid-columns, 3));
+    box-sizing: border-box;
+    padding: var(--card-pad);
+    box-shadow:
+      1px 0 0 0 var(--aura-border-color),
+      0 1px 0 0 var(--aura-border-color),
+      1px 1px 0 0 var(--aura-border-color),
+      1px 0 0 0 var(--aura-border-color) inset,
+      0 1px 0 0 var(--aura-border-color) inset;
+  }
+}
+
+// elevated 暗色 fallback：暗底上阴影不可见 → 用边框表达
+// （本批唯一组件私有暗色覆写；边缘用令牌，随主题走）
+html.dark .aura-card--elevated {
+  box-shadow: none;
+  border-color: var(--aura-border-color);
+}

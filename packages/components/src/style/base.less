@@ -38,6 +38,13 @@
   --aura-color-warning-strong: #b45309;
   --aura-color-danger-strong: #b91c1c;
 
+  // 语义色的十六进制柔和表面（Result 图标圆底；亮暗成对，与上方 rgba
+  // 形态的旧名 --aura-success-soft 等并存不冲突——新值取「对应色 10%
+  // 叠白」推导，暗色取 14% 叠深底，与 --aura-primary-soft 同一派生公式）
+  --aura-color-success-soft: #e9f9ef;
+  --aura-color-warning-soft: #fef5e7;
+  --aura-color-danger-soft: #fdecec;
+
   // ── 反色表面 ──
   // Tooltip 这类「深底浅字」浮层用。亮暗主题下都保持深色，
   // 因为它的作用是与页面内容形成反差，而不是跟随主题明暗。
@@ -116,4 +123,7 @@ html.dark {
   --aura-color-success-strong: #4ade80;
   --aura-color-warning-strong: #fbbf24;
   --aura-color-danger-strong: #f87171;
+  --aura-color-success-soft: #16301f;
+  --aura-color-warning-soft: #332713;
+  --aura-color-danger-soft: #331b1b;
 }

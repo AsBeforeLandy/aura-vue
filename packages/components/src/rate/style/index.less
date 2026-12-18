@@ -1,0 +1,93 @@
+@import '../../style/base.less';
+
+.aura-rate {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  line-height: 1;
+  outline: none;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--aura-color-primary);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  &--sm {
+    --rate-star-size: 16px;
+  }
+
+  &--md {
+    --rate-star-size: 20px;
+  }
+
+  &--lg {
+    --rate-star-size: 24px;
+  }
+
+  &-star {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    width: var(--rate-star-size, 20px);
+    height: var(--rate-star-size, 20px);
+    // 热区左右外扩 2px（命中区 ≥ 星尺寸；半星左右各半）
+    padding: 0 2px;
+    margin: 0 -2px;
+    box-sizing: content-box;
+
+    svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    // 空星：描边
+    &-empty path {
+      fill: none;
+      stroke: var(--aura-border-color);
+      stroke-width: 1.5;
+    }
+
+    // 满星：warning 填充（评分黄是强跨产品惯例；复用 warning 令牌不新增琥珀色）
+    &-fill {
+      position: absolute;
+      inset: 0;
+      margin: 0 -2px;
+      padding: 0 2px;
+      box-sizing: content-box;
+
+      path {
+        fill: var(--aura-color-warning);
+        stroke: none;
+      }
+    }
+
+    // 半星：满层 clip-path 只露左半（合成层无重绘，随主题/自定义 character 复用）
+    &--half &-fill {
+      clip-path: inset(0 50% 0 0);
+    }
+  }
+
+  &--disabled {
+    cursor: not-allowed;
+
+    .aura-rate-star {
+      cursor: not-allowed;
+    }
+
+    // 满星灰化（实色灰，非 opacity）
+    .aura-rate-star--full .aura-rate-star-fill path,
+    .aura-rate-star--half .aura-rate-star-fill path {
+      fill: var(--aura-text-secondary);
+    }
+  }
+
+  &--readonly {
+    cursor: default;
+
+    .aura-rate-star {
+      cursor: default;
+    }
+  }
+}

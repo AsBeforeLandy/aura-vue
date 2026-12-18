@@ -48,7 +48,7 @@
     {
       "name": "components (\u5168\u91cf esm)",
       "path": "packages/components/dist/**/*.js",
-      "limit": "38 kB"
+      "limit": "49 kB"
     },
     {
       "name": "business (\u5168\u91cf esm)",
