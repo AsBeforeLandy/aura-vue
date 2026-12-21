@@ -2,7 +2,7 @@
   "name": "@aura-vue/business",
   "version": "0.2.3",
   "type": "module",
-  "description": "Aura Vue3 业务组件库：基于 Element Plus 二次封装的 B 端场景组件",
+  "description": "Aura Vue3 \u4e1a\u52a1\u7ec4\u4ef6\u5e93\uff1a\u57fa\u4e8e Element Plus \u4e8c\u6b21\u5c01\u88c5\u7684 B \u7aef\u573a\u666f\u7ec4\u4ef6",
   "engines": {
     "node": ">=24"
   },
@@ -57,7 +57,8 @@
   },
   "peerDependencies": {
     "element-plus": "^2.8.0",
-    "vue": "^3.4.0"
+    "vue": "^3.4.0",
+    "@aura-vue/components": "workspace:^"
   },
   "dependencies": {
     "@element-plus/icons-vue": "^2.3.1",
@@ -77,6 +78,7 @@
     "vite": "^6.0.0",
     "vite-plugin-dts": "^4.3.0",
     "vitest": "^3.0.0",
-    "vue": "^3.5.12"
+    "vue": "^3.5.12",
+    "@aura-vue/components": "workspace:*"
   }
 }

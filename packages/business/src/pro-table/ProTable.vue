@@ -199,15 +199,14 @@
         v-if="paginationConfig && tableData.length > 0"
         :class="prefixCls('pro-table-pagination')"
       >
-        <ElPagination
-          :current-page="paginationState.current"
+        <Pagination
+          :current="paginationState.current"
           :page-size="paginationState.pageSize"
           :total="paginationState.total"
           :page-sizes="paginationConfig.pageSizes ?? [10, 20, 50, 100]"
-          layout="total, sizes, prev, pager, next, jumper"
-          background
-          @current-change="handleCurrentChange"
-          @size-change="handleSizeChange"
+          show-size-changer
+          show-quick-jumper
+          @change="handlePageChange"
         />
       </div>
     </div>
@@ -231,7 +230,6 @@ import {
   ElInput,
   ElInputNumber,
   ElOption,
-  ElPagination,
   ElPopover,
   ElRow,
   ElSelect,
@@ -250,6 +248,7 @@ import {
   Setting,
 } from '@element-plus/icons-vue';
 import { prefixCls, classNames } from '@aura-vue/shared';
+import { Pagination } from '@aura-vue/components';
 import {
   proTableProps,
   type ProTableColumn,
@@ -442,17 +441,15 @@ function handleReset() {
   reloadAndReset();
 }
 
-function handleCurrentChange(page: number) {
-  paginationState.current = page;
-  emit('page-change', { current: page, pageSize: paginationState.pageSize });
-  load();
-}
-
-function handleSizeChange(size: number) {
-  paginationState.pageSize = size;
-  // 改变每页条数后回到第一页，否则可能落在空页
-  paginationState.current = 1;
-  emit('page-change', { current: 1, pageSize: size });
+/** Aura Pagination 统一 change(page, pageSize)：条数变化时回到第一页 */
+function handlePageChange(page: number, pageSize: number) {
+  const sizeChanged = pageSize !== paginationState.pageSize;
+  paginationState.pageSize = pageSize;
+  paginationState.current = sizeChanged ? 1 : page;
+  emit('page-change', {
+    current: paginationState.current,
+    pageSize,
+  });
   load();
 }
 

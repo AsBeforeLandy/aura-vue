@@ -34,6 +34,11 @@ export default defineConfig({
       //   这与 @aura-vue/components 的行为保持一致（它同样内联了 shared）。
       external: [
         'vue',
+        // 自家基础组件库与 vue / element-plus 同属运行时共享依赖：
+        // 外部化后业务组件分页复用同一份 Pagination 实例与样式令牌，
+        // 不内联重复打包（components 有 dist 产物，可安全 external）
+        '@aura-vue/components',
+        /^@aura-vue\/components\//,
         'element-plus',
         /^element-plus\//,
         '@element-plus/icons-vue',

@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { mount, type VueWrapper } from '@vue/test-utils';
 import { nextTick } from 'vue';
-import { ElPagination } from 'element-plus';
+import { Pagination } from '@aura-vue/components';
 import ProTable from '../src/pro-table/ProTable.vue';
 import type {
   ProTableColumn,
@@ -206,9 +206,7 @@ describe('ProTable 分页与排序', () => {
     const wrapper = mountTable({ request });
     await flush();
 
-    wrapper
-      .findComponent({ name: 'ElPagination' })
-      .vm.$emit('current-change', 3);
+    wrapper.findComponent(Pagination).vm.$emit('change', 3, 10);
     await nextTick();
 
     expect(wrapper.emitted('page-change')?.[0]).toEqual([
@@ -222,7 +220,7 @@ describe('ProTable 分页与排序', () => {
     const wrapper = mountTable({ request });
     await flush();
 
-    wrapper.findComponent({ name: 'ElPagination' }).vm.$emit('size-change', 20);
+    wrapper.findComponent(Pagination).vm.$emit('change', 2, 20);
     await nextTick();
 
     expect(wrapper.emitted('page-change')?.[0]).toEqual([
@@ -265,7 +263,7 @@ describe('ProTable 分页与排序', () => {
     const request = nonEmptyRequest();
     const wrapper = mountTable({ request, pagination: false });
     await flush();
-    expect(wrapper.findComponent(ElPagination).exists()).toBe(false);
+    expect(wrapper.find('.aura-pagination').exists()).toBe(false);
   });
 
   it('边界：无数据时不渲染分页', async () => {
@@ -274,7 +272,7 @@ describe('ProTable 分页与排序', () => {
       .mockResolvedValue({ data: [], total: 0 });
     const wrapper = mountTable({ request });
     await flush();
-    expect(wrapper.findComponent(ElPagination).exists()).toBe(false);
+    expect(wrapper.find('.aura-pagination').exists()).toBe(false);
   });
 });
 

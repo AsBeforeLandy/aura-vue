@@ -67,6 +67,7 @@ importers:
 
   packages/business:
     specifiers:
+      '@aura-vue/components': workspace:*
       '@aura-vue/shared': workspace:*
       '@element-plus/icons-vue': ^2.3.1
       '@types/node': ^20.17.10
@@ -88,6 +89,7 @@ importers:
       lodash-unified: 1.0.3_5afxzad3fbars4ougzqhxn7c7q
       pdfjs-dist: 6.3.289
     devDependencies:
+      '@aura-vue/components': link:../components
       '@aura-vue/shared': link:../shared
       '@types/node': 20.19.43
       '@vitejs/plugin-vue': 5.2.4_vite@6.4.3+vue@3.5.42
@@ -796,7 +798,7 @@ packages:
     peerDependencies:
       vue: ^3.2.0
     dependencies:
-      vue: 3.5.42
+      vue: 3.5.42_typescript@5.9.3
 
   /@esbuild/aix-ppc64/0.21.5:
     resolution: {integrity: sha512-1SDgH6ZSPTlggy1yI6+Dbkiz8xzpHJEVAlF/AM1tHPLsf5STom9rwtjE4hKAF20FfXXNTFqEYXyJNWh1GiZedQ==}
@@ -2558,7 +2560,7 @@ packages:
       '@types/web-bluetooth': 0.0.21
       '@vueuse/metadata': 14.4.0
       '@vueuse/shared': 14.4.0_vue@3.5.42
-      vue: 3.5.42
+      vue: 3.5.42_typescript@5.9.3
     dev: true
 
   /@vueuse/integrations/12.8.2_focus-trap@7.8.0:
@@ -2631,7 +2633,7 @@ packages:
     peerDependencies:
       vue: ^3.5.0
     dependencies:
-      vue: 3.5.42
+      vue: 3.5.42_typescript@5.9.3
     dev: true
 
   /JSONStream/1.3.5:
@@ -3269,7 +3271,7 @@ packages:
       lodash-unified: 1.0.3_5afxzad3fbars4ougzqhxn7c7q
       memoize-one: 6.0.0
       normalize-wheel-es: 1.2.0
-      vue: 3.5.42
+      vue: 3.5.42_typescript@5.9.3
       vue-component-type-helpers: 3.3.11
     dev: true
 
@@ -5578,7 +5580,6 @@ packages:
     resolution: {integrity: sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw==}
     engines: {node: '>=14.17'}
     hasBin: true
-    dev: true
 
   /ufo/1.6.4:
     resolution: {integrity: sha512-JFNbkD1Svwe0KvGi8GOeLcP4kAWQ609twvCdcHxq1oSL8svv39ZuSvajcD8B+5D0eL4+s1Is2D/O6KN3qcTeRA==}
@@ -5989,6 +5990,7 @@ packages:
       '@vue/runtime-dom': 3.5.42
       '@vue/server-renderer': 3.5.42
       '@vue/shared': 3.5.42
+    dev: true
 
   /vue/3.5.42_typescript@5.9.3:
     resolution: {integrity: sha512-4RyHQTbQvOPs3MfvUO1Sg0YRrKNnA0mAVtvpd12Tg1fKDN7OHBUl1IqSn8zGJjK9nI3NkNp8cgTpVrSZC5TTcA==}
@@ -6004,7 +6006,6 @@ packages:
       '@vue/server-renderer': 3.5.42
       '@vue/shared': 3.5.42
       typescript: 5.9.3
-    dev: true
 
   /webidl-conversions/7.0.0:
     resolution: {integrity: sha512-VwddBukDzu71offAQR975unBIGqfKZpM+8ZX6ySk8nYhVoo5CYaZyzt3YBvYtRtO+aoGlqxPg/B87NGVZ/fu6g==}
