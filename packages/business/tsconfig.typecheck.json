@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    // 仅类型检查使用的映射：CI 全新 checkout 时 components 尚未构建（dist
+    // 不存在），typecheck 不能依赖构建时序——直接映射到组件库源码入口
+    // （与 vitest.config.ts 的 resolve.alias 同源）。
+    // 注意：不要把它并回 tsconfig.json——paths 指向包外源码会扰乱
+    // vite-plugin-dts 的输出结构（曾导致 dts 输出成 dist/business/src/...）。
+    "paths": {
+      "lodash-unified": ["./node_modules/lodash-unified/type.d.ts"],
+      "@aura-vue/components": ["../components/src/index.ts"]
+    }
+  }
+}

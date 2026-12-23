@@ -1,8 +1,19 @@
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
 import vue from '@vitejs/plugin-vue';
 
 export default defineConfig({
   plugins: [vue()],
+  resolve: {
+    alias: {
+      // 测试直接解析组件库源码（不经 dist）：CI 全新 checkout 时 components
+      // 尚未构建，dist 入口不可用；与 tsconfig paths 保持同一映射。
+      // （vite build 不受影响：rollup external 先于 resolve 判定，产物仍为裸 import）
+      '@aura-vue/components': fileURLToPath(
+        new URL('../components/src/index.ts', import.meta.url),
+      ),
+    },
+  },
   test: {
     environment: 'happy-dom',
     include: ['__tests__/**/*.test.ts'],
