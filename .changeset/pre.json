@@ -7,5 +7,5 @@
     "@aura-vue/icons": "0.1.0",
     "@aura-vue/shared": "0.1.0"
   },
-  "changesets": []
+  "changesets": ["quiet-pandas-arrive"]
 }
