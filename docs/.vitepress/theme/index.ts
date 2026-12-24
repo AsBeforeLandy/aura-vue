@@ -100,6 +100,16 @@ import '@aura-vue/components/src/breadcrumb/style/index.less';
 import '@aura-vue/components/src/collapse/style/index.less';
 import '@aura-vue/components/src/tree/style/index.less';
 import '@aura-vue/components/src/upload/style/index.less';
+// 后续新增组件补齐（业务组件 ProTable 改用 Aura Pagination 后也依赖分页样式）
+import '@aura-vue/components/src/avatar/style/index.less';
+import '@aura-vue/components/src/badge/style/index.less';
+import '@aura-vue/components/src/card/style/index.less';
+import '@aura-vue/components/src/checkbox/style/index.less';
+import '@aura-vue/components/src/pagination/style/index.less';
+import '@aura-vue/components/src/radio/style/index.less';
+import '@aura-vue/components/src/rate/style/index.less';
+import '@aura-vue/components/src/result/style/index.less';
+import '@aura-vue/components/src/textarea/style/index.less';
 import '@aura-vue/business/src/style/index.less';
 
 /**

@@ -17,8 +17,9 @@ import { firstDemo, gotoDocs } from './helpers';
  * ⚠️ 两个容易踩的坑（第一版就写错了）：
  *   1. 开了 row-selection，表格会多出**第 0 列勾选列**（th/td 都无文本），
  *      数据列的下标整体 +1；
- *   2. 分页文案来自文档站主题配置的 EP 中文 locale（「共 46 条」），
- *      断言只匹配 /46/ 这类数字部分，避免与 locale 文案耦合。
+ *   2. 分页器已从 ElPagination 换成 Aura 自己的 Pagination（.aura-pagination-*），
+ *      别再找 .el-pagination / .el-pager / .btn-next；总数文案「共 46 条」由
+ *      Aura Pagination 渲染，断言只匹配 /46/ 这类数字部分。
  */
 
 const TABLE_PAGE = '/business/pro-table';
@@ -114,11 +115,19 @@ test.describe('表格真实渲染', () => {
 test.describe('分页与查询', () => {
   test('分页器显示总数与页数', async ({ page }) => {
     const demo = firstDemo(page);
+    const pager = demo.locator('.aura-pagination');
 
-    // 中文 locale（文档站主题注入），断言只匹配数字避免与文案耦合
-    await expect(demo.locator('.el-pagination__total')).toHaveText(/46/);
-    // 46 条 / 每页 8 条 = 6 页
-    await expect(demo.locator('.el-pager li')).toHaveCount(6);
+    // Aura Pagination 自带总数文案（共 46 条），只断言数字部分
+    await expect(pager.locator('.aura-pagination-total')).toHaveText(/46/);
+
+    // 46 条 / 每页 8 条 = 6 页；页码窗口按 current±2 并上首末页取并集，
+    // 第 1 页时展开 1,2,3,6 + 1 个省略号 → 4 个页码按钮
+    const items = pager.locator('.aura-pagination-item');
+    await expect(items).toHaveCount(4);
+    await expect(items.first()).toHaveText('1');
+    await expect(items.first()).toHaveClass(/aura-pagination-item--active/);
+    await expect(items.last()).toHaveText('6');
+    await expect(pager.locator('.aura-pagination-ellipsis')).toHaveCount(1);
   });
 
   test('切换到第二页，数据随之更新', async ({ page }) => {
@@ -131,9 +140,10 @@ test.describe('分页与查询', () => {
 
     await expect(firstCell).toHaveText(/用户\s*01/);
 
-    await demo.locator('.el-pagination .btn-next').click();
+    await demo.locator('.aura-pagination-next').click();
     // 翻页会重新发请求（260ms 延迟），第二页首条是 id=9
     await expect(firstCell).toHaveText(/用户\s*09/, { timeout: 10_000 });
+    await expect(demo.locator('.aura-pagination-item--active')).toHaveText('2');
   });
 
   test('关键字查询过滤数据', async ({ page }) => {

@@ -499,6 +499,31 @@ check('文档中引用的 @aura-vue/* 子路径都已由 exports 暴露', () => 
   );
 });
 
+check('文档站主题样式清单覆盖全部组件样式', () => {
+  // 文档站从源码路径逐个引入组件样式（而非整包 style.css），
+  // 新增组件或业务组件改用基础组件（如 ProTable → Pagination）时漏加，
+  // 构建产物会静默缺样式——这里与组件目录逐一比对兜底。
+  const srcDir = join(ROOT, 'packages/components/src');
+  const themeFile = join(ROOT, 'docs/.vitepress/theme/index.ts');
+  const themeCode = existsSync(themeFile)
+    ? readFileSync(themeFile, 'utf-8')
+    : '';
+  const missing = readdirSync(srcDir, { withFileTypes: true })
+    .filter((d) => d.isDirectory())
+    .map((d) => d.name)
+    .filter((name) => existsSync(join(srcDir, name, 'style/index.less')))
+    .filter(
+      (name) =>
+        !themeCode.includes(
+          `@aura-vue/components/src/${name}/style/index.less`,
+        ),
+    );
+  assert(
+    missing.length === 0,
+    `以下组件样式未在 docs/.vitepress/theme/index.ts 引入（文档站会缺样式）：\n         ${missing.join('\n         ')}`,
+  );
+});
+
 console.log('');
 if (failures > 0) {
   console.log(`冒烟测试失败：${failures} 项未通过\n`);
