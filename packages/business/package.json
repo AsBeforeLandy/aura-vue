@@ -58,7 +58,7 @@
   "peerDependencies": {
     "element-plus": "^2.8.0",
     "vue": "^3.4.0",
-    "@aura-vue/components": "workspace:^"
+    "@aura-vue/components": "^0.5.0 || ^1.0.0-0"
   },
   "dependencies": {
     "@element-plus/icons-vue": "^2.3.1",

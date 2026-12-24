@@ -31,22 +31,34 @@ beta 周期用 changesets 的 **pre 模式**驱动，npm dist-tag 由 changesets
 pnpm changeset pre enter beta
 
 # ② 照常添加 changeset、合并代码
-pnpm changeset            # 例：minor —— beta 里体现为 0.3.0-beta.0
+pnpm changeset            # 例：major —— beta 里体现为 1.0.0-beta.0
 
-# ③ 每次合并到 main，CI 自动发布 0.3.0-beta.1、0.3.0-beta.2 …（tag=beta）
+# ③ 每次合并到 main，CI 自动发布 1.0.0-beta.1、1.0.0-beta.2 …（tag=beta）
 
 # ④ beta 验证完毕，退出 pre 模式并合并
 pnpm changeset pre exit
-# ⑤ 下一次 version 消费剩余 changeset，发布 0.3.0 正式版（tag=latest）
+# ⑤ 下一次 version 消费剩余 changeset，发布 1.0.0 正式版（tag=latest）
 ```
 
-版本规则：
+版本规则（当前 1.0 周期）：
 
-| 阶段         | 版本形态                            | npm tag  |
-| ------------ | ----------------------------------- | -------- |
-| 稳定周期     | `0.2.0` → `0.3.0`                   | `latest` |
-| beta 周期内  | `0.3.0-beta.0` → `0.3.0-beta.1` → … | `beta`   |
-| 退出 beta 后 | `0.3.0`                             | `latest` |
+| 阶段            | 版本形态（components）              | npm tag  |
+| --------------- | ----------------------------------- | -------- |
+| 1.0-beta 周期内 | `1.0.0-beta.0` → `1.0.0-beta.1` → … | `beta`   |
+| 退出 beta 后    | `1.0.0`                             | `latest` |
+
+**当前版本线（2026-12）**：
+
+| 包                     | 版本                 | 状态                                                          |
+| ---------------------- | -------------------- | ------------------------------------------------------------- |
+| `@aura-vue/components` | 0.5.0 → 1.0.0-beta.x | 40 组件；**1.0-beta 期 API 冻结**                             |
+| `@aura-vue/business`   | 1.0.0                | 10 业务组件（基于 Element Plus 二次封装）；已稳定，独立版本线 |
+
+::: tip 1.0-beta 的 API 冻结承诺
+beta 期间 `@aura-vue/components` 的**公共 API（导出、props、emits、slots、CSS 类名）冻结**：
+仅修复缺陷、完善文档与类型，不引入破坏性变更；退出 beta 发布的 `1.0.0` 与最后一个
+beta 版本保持兼容。需要不稳定新 API 的探索请放在独立分支，勿合入 beta 线。
+:::
 
 ::: warning 注意
 beta 期间 **不要把 `latest` 手动指向 beta**；正式版发布后 `latest` 会自动

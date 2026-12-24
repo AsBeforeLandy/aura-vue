@@ -4,6 +4,7 @@ Vue3 组件库 —— 基础组件 + 基于 Element Plus 二次封装的业务�
 
 - 线上文档：https://asbeforelandy.github.io/aura-vue/
 - 仓库：git@github.com:AsBeforeLandy/aura-vue.git
+- 版本状态：`@aura-vue/components` 0.5.0（40 组件）→ **1.0-beta** 进行中（`@beta`，API 冻结）；`@aura-vue/business` 1.0.0（10 业务组件）稳定
 
 ## 技术栈
 

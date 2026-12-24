@@ -62,8 +62,11 @@ import '@aura-vue/components/style.css';
 
 ## 版本策略
 
-- `latest` dist-tag：稳定版本，正常安装即可
-- 预发布版本走 `beta` dist-tag：`pnpm add @aura-vue/components@beta`
+- `latest` dist-tag：稳定版本，正常安装即可（当前 `0.5.0`）
+- **1.0-beta**：`pnpm add @aura-vue/components@beta`（`1.0.0-beta.x`）
+
+1.0-beta 期间**公共 API（导出 / props / emits / slots / CSS 类名）冻结**——只修缺陷、
+完善文档与类型，不引入破坏性变更；退出 beta 后的 `1.0.0` 与最后一版 beta 保持兼容。
 
 版本号与变更详情见各版本 CHANGELOG，破坏性变更会在 changeset 中以 `!` 标注。
 
