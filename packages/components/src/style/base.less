@@ -12,6 +12,15 @@
   --aura-text-secondary: rgba(0, 0, 0, 0.55);
   --aura-radius: 6px;
 
+  // ── 浮层阴影 ──
+  // Popover 类浮层（Menu 子菜单面板等）统一取这里。存量组件里的字面量阴影
+  // 暂不迁移：暗色下现值是 rgba 0.12，换 0.5 会改动已发布组件的观感，
+  // 单列后续打磨项并配视觉评审。
+  --aura-shadow-popup: 0 6px 16px rgba(0, 0, 0, 0.12);
+  // 选中/高亮项在柔和底（primary-soft）上的文字色：亮色与 primary 同值但
+  // 语义受限于 soft 底，暗色与 primary-hover 同值。勿因「值重复」删除本令牌。
+  --aura-color-primary-text: #7c3aed;
+
   // ── 间距令牌 ──
   // 与设计规范对齐（docs/components/button.md 的「相邻间距 12px」）。
   --aura-space-small: 8px;
@@ -114,6 +123,10 @@ html.dark {
   --aura-primary-soft: #312a4a;
   // 暗底上 #8b5cf6 对比不足，hover 色提亮一档
   --aura-color-primary-hover: #a78bfa;
+  // 暗色下 soft 底上的选中文字改用亮一档的主色，保证对比
+  --aura-color-primary-text: #a78bfa;
+  // 暗底阴影加深，否则浮层与背景难以分离
+  --aura-shadow-popup: 0 6px 16px rgba(0, 0, 0, 0.5);
   --aura-selection-bg: rgba(124, 58, 237, 0.45);
 
   // 暗色下语义色转为亮色文字、柔和表面随之加深一档

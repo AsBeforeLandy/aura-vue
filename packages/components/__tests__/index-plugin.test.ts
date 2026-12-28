@@ -35,6 +35,7 @@ describe('components 清单', () => {
       'Form',
       'FormItem',
       'Input',
+      'Menu',
       'Modal',
       'Pagination',
       'Popover',

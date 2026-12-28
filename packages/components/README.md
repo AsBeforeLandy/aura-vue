@@ -51,7 +51,7 @@ import '@aura-vue/components/style.css';
 | -------- | --------------------------------------------------------------------------------------------- |
 | 通用     | Button / Typography / Icon（见 @aura-vue/icons）                                              |
 | 布局     | Divider / Space / Skeleton                                                                    |
-| 导航     | Steps / Segmented / Tabs / Breadcrumb / Tree                                                  |
+| 导航     | Steps / Segmented / Tabs / Breadcrumb / Tree / Menu                                           |
 | 数据录入 | Form / FormItem / Input / Textarea / Checkbox / Radio / RadioGroup / Select / Switch / Upload |
 | 反馈     | Modal / Drawer / Alert / Message / Spin / Empty / Tooltip / Popover / Progress                |
 
@@ -65,8 +65,8 @@ import '@aura-vue/components/style.css';
 - `latest` dist-tag：稳定版本，正常安装即可（当前 `0.5.0`）
 - **1.0-beta**：`pnpm add @aura-vue/components@beta`（`1.0.0-beta.x`）
 
-1.0-beta 期间**公共 API（导出 / props / emits / slots / CSS 类名）冻结**——只修缺陷、
-完善文档与类型，不引入破坏性变更；退出 beta 后的 `1.0.0` 与最后一版 beta 保持兼容。
+1.0-beta 期间**既有公共 API（导出 / props / emits / slots / CSS 类名）冻结、不引入破坏性变更**——
+只修缺陷、完善文档与类型；**新增组件与导出允许并随 beta 版本发布**；退出 beta 后的 `1.0.0` 与最后一版 beta 保持兼容。
 
 版本号与变更详情见各版本 CHANGELOG，破坏性变更会在 changeset 中以 `!` 标注。
 

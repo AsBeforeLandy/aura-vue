@@ -106,6 +106,7 @@ export default defineConfig({
             { text: 'Tabs 标签页', link: '/components/tabs' },
             { text: 'Breadcrumb 面包屑', link: '/components/breadcrumb' },
             { text: 'Tree 树形控件', link: '/components/tree' },
+            { text: 'Menu 导航菜单', link: '/components/menu' },
           ],
         },
         {

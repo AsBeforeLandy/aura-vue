@@ -1,0 +1,376 @@
+@import '../../style/base.less';
+
+.aura-menu {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--aura-text);
+}
+
+// 容器侧边线：vertical / inline 右边，horizontal 下边；--borderless 去掉
+.aura-menu--vertical,
+.aura-menu--inline {
+  border-inline-end: 1px solid var(--aura-border-color);
+}
+
+.aura-menu--horizontal {
+  border-bottom: 1px solid var(--aura-border-color);
+}
+
+.aura-menu--borderless {
+  border-inline-end: 0;
+  border-bottom: 0;
+}
+
+.aura-menu-list {
+  flex: 1 1 auto;
+  margin: 0;
+  padding: 4px 0;
+  list-style: none;
+}
+
+.aura-menu--horizontal .aura-menu-list {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 0;
+}
+
+// 每行节点：li 容器。项左右 margin 8px（horizontal 无）
+.aura-menu-node {
+  position: relative;
+  margin-inline: 8px;
+}
+
+.aura-menu--horizontal .aura-menu-node {
+  margin-inline: 0;
+}
+
+.aura-menu-item {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 40px;
+  padding-inline: 12px;
+  border: 0;
+  border-radius: var(--aura-radius);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--aura-duration-fast) var(--aura-easing),
+    color var(--aura-duration-fast) var(--aura-easing);
+}
+
+.aura-menu-item:hover {
+  background: var(--aura-bg-soft);
+}
+
+.aura-menu-item:focus-visible {
+  outline: 2px solid var(--aura-color-primary);
+  outline-offset: -2px;
+}
+
+// 选中（vertical / inline）：柔和主色底 + primary-text 文字 + 500
+.aura-menu-item--selected {
+  background: var(--aura-primary-soft);
+  color: var(--aura-color-primary-text);
+  font-weight: 500;
+}
+
+.aura-menu-item--selected:hover {
+  background: var(--aura-primary-soft);
+}
+
+// 选中祖先路径：仅换字色、无底色（视觉表示选中项在子菜单内）
+.aura-menu-item--selected-path {
+  color: var(--aura-color-primary-text);
+}
+
+// 危险操作
+.aura-menu-item--danger {
+  color: var(--aura-color-danger);
+}
+
+.aura-menu-item--danger:hover {
+  background: var(--aura-danger-soft);
+}
+
+.aura-menu-item--danger.aura-menu-item--selected {
+  background: var(--aura-danger-soft);
+  color: var(--aura-color-danger);
+}
+
+// 禁用：文字弱化、hover 不再高亮（用 aria-disabled，不依赖原生 disabled）
+.aura-menu-item--disabled {
+  color: var(--aura-text-secondary);
+  cursor: not-allowed;
+}
+
+.aura-menu-item--disabled:hover {
+  background: transparent;
+}
+
+.aura-menu-item--disabled.aura-menu-item--selected {
+  background: var(--aura-primary-soft);
+  color: var(--aura-text-secondary);
+}
+
+// 展开态箭头旋转（chevron 默认为「右」，展开后指向下）
+.aura-menu-item--open .aura-menu-item-arrow {
+  transform: rotate(90deg);
+}
+
+.aura-menu-item-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.aura-menu-item-text {
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.aura-menu-item-arrow {
+  display: inline-flex;
+  flex: none;
+  color: inherit;
+  transition: transform var(--aura-duration-fast) var(--aura-easing);
+}
+
+// horizontal：46px 高、padding-inline 16；选中项无底 + 底部 2px 指示条
+.aura-menu--horizontal .aura-menu-item {
+  position: relative;
+  height: 46px;
+  padding-inline: 16px;
+}
+
+.aura-menu--horizontal .aura-menu-item--selected,
+.aura-menu--horizontal .aura-menu-item--selected:hover {
+  background: transparent;
+  color: var(--aura-color-primary-text);
+}
+
+.aura-menu--horizontal .aura-menu-item--selected::after {
+  content: '';
+  position: absolute;
+  inset-inline: 8px;
+  bottom: -1px;
+  height: 2px;
+  background: var(--aura-color-primary);
+}
+
+.aura-menu--horizontal .aura-menu-item--danger.aura-menu-item--selected {
+  background: transparent;
+  color: var(--aura-color-danger);
+}
+
+.aura-menu--horizontal .aura-menu-item--danger.aura-menu-item--selected::after {
+  background: var(--aura-color-danger);
+}
+
+.aura-menu--horizontal .aura-menu-item--disabled.aura-menu-item--selected {
+  background: transparent;
+  color: var(--aura-text-secondary);
+}
+
+.aura-menu--horizontal
+  .aura-menu-item--disabled.aura-menu-item--selected::after {
+  background: var(--aura-border-color);
+}
+
+// inline 展开组：每级缩进 +24px；过渡降级为 opacity（不做高度测量）
+.aura-menu-submenu-list {
+  margin: 0;
+  padding: 0 0 0 24px;
+  list-style: none;
+  animation: aura-menu-inline-in var(--aura-duration-fast) var(--aura-easing);
+}
+
+.aura-menu-group-title {
+  display: flex;
+  align-items: center;
+  height: 28px;
+  margin-inline: 8px;
+  padding-inline: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--aura-text-secondary);
+}
+
+.aura-menu-divider {
+  height: 1px;
+  margin: 4px 8px;
+  background: var(--aura-border-color);
+}
+
+// 折叠态：项变成 40×40 图标方块，箭头/分组标题隐藏，文案 visually-hidden 保名
+.aura-menu--collapsed .aura-menu-node {
+  display: flex;
+  justify-content: center;
+  margin-inline: 0;
+}
+
+.aura-menu--collapsed .aura-menu-item {
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+}
+
+.aura-menu--collapsed .aura-menu-item-arrow {
+  display: none;
+}
+
+.aura-menu--collapsed .aura-menu-group-title {
+  display: none;
+}
+
+// 折叠态视觉 tooltip：纯装饰、aria-hidden、不挂 aria-describedby
+.aura-menu-tooltip {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 8px);
+  z-index: 1001;
+  padding: 4px 8px;
+  border-radius: var(--aura-radius);
+  background: var(--aura-inverse-bg);
+  color: var(--aura-inverse-text);
+  font-size: 12px;
+  line-height: 18px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-50%);
+  transition: opacity var(--aura-duration-fast) var(--aura-easing);
+}
+
+.aura-menu-node:hover > .aura-menu-tooltip {
+  opacity: 1;
+}
+
+// 折叠开关行：底部固定（在滚动区外），40px 高 + border-top
+.aura-menu-collapse-trigger {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 40px;
+  padding-inline: 12px;
+  border: 0;
+  border-top: 1px solid var(--aura-border-color);
+  background: transparent;
+  color: var(--aura-text-secondary);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color var(--aura-duration-fast) var(--aura-easing);
+}
+
+.aura-menu-collapse-trigger:hover {
+  background: var(--aura-bg-soft);
+}
+
+.aura-menu-collapse-trigger:focus-visible {
+  outline: 2px solid var(--aura-color-primary);
+  outline-offset: -2px;
+}
+
+.aura-menu-collapse-icon {
+  display: inline-flex;
+  flex: none;
+  transition: transform var(--aura-duration-fast) var(--aura-easing);
+}
+
+.aura-menu--collapsed .aura-menu-collapse-trigger {
+  justify-content: center;
+  padding-inline: 0;
+}
+
+.aura-menu--collapsed .aura-menu-collapse-icon {
+  transform: rotate(180deg);
+}
+
+// 弹层（Teleport 到 body，独立于根容器）
+.aura-menu-popup {
+  position: fixed;
+  z-index: 1000;
+  box-sizing: border-box;
+  min-width: 160px;
+  max-width: 280px;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  background: var(--aura-bg);
+  border: 1px solid var(--aura-border-color);
+  border-radius: var(--aura-radius);
+  box-shadow: var(--aura-shadow-popup);
+}
+
+.aura-menu-popup--down {
+  animation: aura-menu-popup-down var(--aura-duration-fast) var(--aura-easing);
+}
+
+.aura-menu-popup--right {
+  animation: aura-menu-popup-right var(--aura-duration-fast) var(--aura-easing);
+}
+
+// 弹层内项：36px、无横向 margin
+.aura-menu-popup .aura-menu-node {
+  margin-inline: 0;
+}
+
+.aura-menu-popup .aura-menu-item {
+  height: 36px;
+  padding-inline: 12px;
+}
+
+@keyframes aura-menu-inline-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes aura-menu-popup-down {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes aura-menu-popup-right {
+  from {
+    opacity: 0;
+    transform: translateX(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}

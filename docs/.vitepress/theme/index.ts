@@ -110,6 +110,7 @@ import '@aura-vue/components/src/radio/style/index.less';
 import '@aura-vue/components/src/rate/style/index.less';
 import '@aura-vue/components/src/result/style/index.less';
 import '@aura-vue/components/src/textarea/style/index.less';
+import '@aura-vue/components/src/menu/style/index.less';
 import '@aura-vue/business/src/style/index.less';
 
 /**

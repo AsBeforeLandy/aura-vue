@@ -21,6 +21,7 @@
     "Form",
     "FormItem",
     "Input",
+    "Menu",
     "Message",
     "Modal",
     "Pagination",
@@ -70,6 +71,7 @@
     "formItemProps",
     "formProps",
     "inputProps",
+    "menuProps",
     "modalProps",
     "normalizeCount",
     "paginationProps",
@@ -1064,6 +1066,62 @@
         }
       },
       "emits": ["change", "hover-change", "update:value"]
+    },
+    "Menu": {
+      "props": {
+        "ariaLabel": {
+          "type": ["String"]
+        },
+        "borderless": {
+          "type": ["Boolean"],
+          "default": false
+        },
+        "collapsed": {
+          "type": ["Boolean"]
+        },
+        "collapsible": {
+          "type": ["Boolean"],
+          "default": false
+        },
+        "defaultCollapsed": {
+          "type": ["Boolean"],
+          "default": false
+        },
+        "defaultOpenKeys": {
+          "type": ["Array"],
+          "default": "[function]"
+        },
+        "defaultSelectedKey": {
+          "type": ["String"],
+          "default": null
+        },
+        "items": {
+          "type": ["Array"],
+          "default": "[function]"
+        },
+        "mode": {
+          "type": ["String"],
+          "default": "vertical"
+        },
+        "openKeys": {
+          "type": ["Array"]
+        },
+        "selectedKey": {
+          "type": ["String"]
+        },
+        "width": {
+          "type": ["Number", "String"],
+          "default": 224
+        }
+      },
+      "emits": [
+        "click",
+        "openChange",
+        "select",
+        "update:collapsed",
+        "update:openKeys",
+        "update:selectedKey"
+      ]
     }
   }
 }

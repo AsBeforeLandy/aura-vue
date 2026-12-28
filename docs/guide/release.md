@@ -6,10 +6,10 @@ Aura Vue 用 [changesets](https://github.com/changesets/changesets) 管理版本
 
 ## dist-tag 约定
 
-| npm tag  | 用途                             | 安装方式                          |
-| -------- | -------------------------------- | --------------------------------- |
-| `latest` | 正式版（默认）                   | `npm i @aura-vue/components`      |
-| `beta`   | 预发布版（不稳定，API 可能变动） | `npm i @aura-vue/components@beta` |
+| npm tag  | 用途                                    | 安装方式                          |
+| -------- | --------------------------------------- | --------------------------------- |
+| `latest` | 正式版（默认）                          | `npm i @aura-vue/components`      |
+| `beta`   | 预发布版（既有 API 冻结、持续新增组件） | `npm i @aura-vue/components@beta` |
 
 `latest` 始终指向最新的**正式版**——beta 不会影响普通用户的安装结果。
 
@@ -51,12 +51,12 @@ pnpm changeset pre exit
 
 | 包                     | 版本                 | 状态                                                          |
 | ---------------------- | -------------------- | ------------------------------------------------------------- |
-| `@aura-vue/components` | 0.5.0 → 1.0.0-beta.x | 40 组件；**1.0-beta 期 API 冻结**                             |
+| `@aura-vue/components` | 0.5.0 → 1.0.0-beta.x | **1.0-beta 期：既有 API 冻结、允许新增组件与导出**            |
 | `@aura-vue/business`   | 1.0.0                | 10 业务组件（基于 Element Plus 二次封装）；已稳定，独立版本线 |
 
 ::: tip 1.0-beta 的 API 冻结承诺
-beta 期间 `@aura-vue/components` 的**公共 API（导出、props、emits、slots、CSS 类名）冻结**：
-仅修复缺陷、完善文档与类型，不引入破坏性变更；退出 beta 发布的 `1.0.0` 与最后一个
+beta 期间 `@aura-vue/components` 的**既有公共 API（导出 / props / emits / slots / CSS 类名）冻结、不引入破坏性变更**：
+仅修复缺陷、完善文档与类型；**新增组件与导出允许并随 beta 版本发布**；退出 beta 发布的 `1.0.0` 与最后一个
 beta 版本保持兼容。需要不稳定新 API 的探索请放在独立分支，勿合入 beta 线。
 :::
 

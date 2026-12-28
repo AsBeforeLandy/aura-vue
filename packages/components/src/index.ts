@@ -33,6 +33,7 @@ import { Badge, BadgeRibbon } from './badge';
 import { Card, CardMeta, CardGrid } from './card';
 import { Result } from './result';
 import { Rate } from './rate';
+import { Menu } from './menu';
 
 // 注意：Message 是命令式 API（函数调用），不是组件，
 // 不进 components 全量注册清单，仅通过下方 export * 对外提供。
@@ -71,6 +72,7 @@ export * from './badge';
 export * from './card';
 export * from './result';
 export * from './rate';
+export * from './menu';
 export * from './message';
 export * from './composables/use-controllable';
 
@@ -118,6 +120,7 @@ export const components = {
   CardGrid,
   Result,
   Rate,
+  Menu,
 } as const;
 
 /**
